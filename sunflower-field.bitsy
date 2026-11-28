@@ -1,0 +1,248 @@
+Sunflower Field
+
+# BITSY VERSION 8.12
+
+! VER_MAJ 8
+! VER_MIN 12
+! ROOM_FORMAT 1
+! DLG_COMPAT 0
+! TXT_MODE 0
+
+PAL 0
+110,170,90
+250,205,60
+70,35,60
+45,95,50
+240,140,50
+NAME sunflower field
+
+PAL 1
+150,195,120
+250,205,60
+70,35,60
+60,115,60
+170,120,210
+NAME meadow
+
+ROOM 0
+a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a
+a,0,0,0,0,b,0,0,0,0,0,b,0,0,0,a
+a,0,a,a,0,0,0,0,0,b,0,0,0,a,0,a
+a,0,a,0,0,0,b,0,0,0,0,0,0,a,0,a
+a,0,0,0,0,0,0,0,a,a,0,0,0,0,0,a
+a,b,0,0,0,0,0,0,a,a,0,0,b,0,0,a
+a,0,0,0,b,0,0,0,0,0,0,0,0,0,0,a
+a,0,0,0,0,0,0,0,0,0,0,b,0,0,0,0
+a,0,a,a,0,0,0,b,0,0,0,0,0,0,0,a
+a,0,a,a,0,0,0,0,0,0,a,a,a,0,0,a
+a,0,0,0,0,b,0,0,0,0,0,0,0,0,b,a
+a,0,0,0,0,0,0,0,b,0,0,0,0,0,0,a
+a,0,b,0,0,0,0,0,0,0,0,0,a,a,0,a
+a,0,0,0,0,0,a,a,0,0,0,0,a,a,0,a
+a,0,0,b,0,0,a,a,0,0,b,0,0,0,0,a
+a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a
+NAME the field
+ITM 0 12,2
+ITM 0 5,8
+ITM 0 10,13
+EXT 15,7 1 1,7
+PAL 0
+TUNE 2
+
+ROOM 1
+a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a
+a,0,0,c,0,0,0,0,0,c,0,0,0,0,0,a
+a,0,0,0,0,0,c,0,0,0,0,0,c,0,0,a
+a,0,c,0,0,0,0,0,a,0,0,0,0,0,0,a
+a,0,0,0,0,c,0,a,a,a,0,c,0,0,c,a
+a,0,0,0,0,0,0,0,a,0,0,0,0,0,0,a
+a,0,0,0,c,0,0,0,0,0,0,0,c,0,0,a
+0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,a
+a,0,c,0,0,0,0,0,0,0,c,0,0,0,0,a
+a,0,0,0,0,c,0,0,0,0,0,0,0,c,0,a
+a,0,0,0,0,0,0,a,a,0,0,0,0,0,0,a
+a,c,0,0,0,0,0,a,a,0,c,0,0,0,0,a
+a,0,0,0,c,0,0,0,0,0,0,0,0,0,0,a
+a,0,0,0,0,0,0,0,c,0,0,0,c,0,0,a
+a,0,c,0,0,0,c,0,0,0,0,0,0,0,c,a
+a,a,a,a,a,a,a,a,a,a,a,a,a,a,a,a
+NAME the meadow
+ITM 0 12,3
+ITM 0 13,12
+EXT 0,7 0 14,7
+PAL 1
+TUNE 2
+
+TIL a
+00111100
+01100110
+11011011
+11011011
+01100110
+00111100
+00011000
+00111000
+NAME sunflower
+WAL true
+COL 1
+
+TIL b
+00000000
+00000000
+00000000
+00000000
+00100100
+10101001
+01010010
+00000000
+NAME grass
+COL 3
+
+TIL c
+00000000
+00000000
+00010000
+00101000
+00010000
+00010000
+00110000
+00000000
+NAME wildflower
+COL 3
+
+SPR A
+00111100
+01111110
+01011010
+00111100
+00011000
+01111110
+00111100
+00100100
+NAME you
+POS 0 7,12
+COL 2
+
+SPR a
+00111100
+01111110
+01011010
+01111110
+00111100
+01111110
+11111111
+01100110
+NAME grandma pearl
+DLG 3
+POS 0 4,3
+COL 2
+BLIP 1
+
+SPR b
+11111111
+10000001
+10111101
+10000001
+11111111
+00011000
+00011000
+00011000
+NAME meadow sign
+DLG 2
+POS 1 2,5
+COL 2
+
+ITM 0
+00000000
+01100110
+11111111
+11111111
+01111110
+11011011
+01000010
+00000000
+>
+00000000
+00011000
+00111100
+00111100
+00011000
+00111100
+00011000
+00000000
+NAME butterfly
+DLG 1
+COL 4
+BLIP 2
+
+DLG 1
+"""
+{shuffle
+  - You caught a butterfly! Its wings feel like a whisper.
+  - A butterfly lands in your hands. {wvy}So gentle.{/wvy}
+  - Got one! It is the color of a sunset.
+}
+{
+  - {item "butterfly"} == 0 ?
+    That is 1 of 5.
+  - {item "butterfly"} == 1 ?
+    That is 2 of 5.
+  - {item "butterfly"} == 2 ?
+    That is 3 of 5.
+  - {item "butterfly"} == 3 ?
+    That is 4 of 5.
+  - else ?
+    That is 5 of 5! Go show Grandma Pearl.
+}
+"""
+NAME butterfly dialog
+
+DLG 2
+THE MEADOW. Quiet feet catch the most butterflies.
+NAME sign dialog
+
+DLG 3
+"""
+{
+  - {item "butterfly"} >= 5 ?
+    Five butterflies! You were patient, and the field showed you its secrets.
+    Let them go now. They know their way home, and so do you.{end}
+    Thank you for playing Sunflower Field.
+  - {item "butterfly"} >= 1 ?
+    You have {print {item "butterfly"}} so far. Keep looking. Some are resting in the meadow to the east.
+  - else ?
+    Hey there! The sunflowers are tall this year, and the butterflies are everywhere.
+    Can you catch five of them for me? Walk slowly. Some are hiding in the meadow to the east.
+}
+"""
+NAME grandma dialog
+
+TUNE 2
+0,0,2G,0,A,0,B,0,2C5,0,B,A,G,0,2G,0
+G3,0,D,0,G3,0,D,0,2A3,0,E,0,C,0,E,0
+>
+2F#,0,G,0,A,0,F#,0,2E,0,F#,E,4D,0,0,0
+2D,0,E,0,F#,0,D,0,2C,0,2G3,0,2F#3,0,D2,0
+>
+0,0,2G,0,A,0,B,0,2C5,0,B,A,G,0,G,0
+2G2,0,D,D5,G3,G,D,0,2C2,0,E,E5,C3,C,E5,0
+>
+2D,0,C5,B,A,0,A,0,4A,0,0,0,F#,0,0,0
+A2,0,E3,0,C3,0,E3,0,D3,0,A3,0,D,0,0,0
+NAME tuneful town
+TMP FST
+SQR P4 P2
+
+BLIP 1
+E5,B5,B5
+NAME hello
+ENV 40 99 4 185 138
+BEAT 61 115
+SQR P2
+
+BLIP 2
+D5,E5,D5
+NAME catch
+ENV 99 65 6 96 152
+BEAT 95 0
+SQR P4

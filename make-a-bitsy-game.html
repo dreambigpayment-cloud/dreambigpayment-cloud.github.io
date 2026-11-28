@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Kit: Make a Bitsy Game | Alia M. Hall</title>
+<meta name="description" content="A teaching kit for making small narrative games in Bitsy, designed for communication students who are not programmers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1c1b22;--muted:#5d5a66;--line:#e4e0d8;--paper:#fbf9f5;--card:#fff;--accent:#7a2e3a;--accent-soft:#f3e6e8;--teal:#1f5c63;--teal-soft:#e3eff0;--gold-soft:#fff6e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  a{color:var(--accent)} a:hover{color:var(--teal)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  header.top .t{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none;color:var(--ink)}
+  header.top a.back{font-size:14px;text-decoration:none;color:var(--muted)}
+  .hero{padding:56px 0 32px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal)}
+  h1{font-family:Fraunces,serif;font-size:clamp(36px,5.5vw,52px);line-height:1.08;margin:10px 0 14px}
+  .lede{font-size:19px;color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+  .chip.t{background:var(--teal-soft);color:var(--teal)}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:8px 0 8px;font-size:15px}
+  nav.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:32px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 16px}
+  h3{font-size:18px;margin:26px 0 8px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .embed{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+  .embed .cap{padding:10px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .embed iframe{display:block;width:100%;height:420px;border:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+  ol.steps strong{display:block}
+  .tip{background:var(--gold-soft);border:1px solid #f1dfb0;border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
+  .tip.t{background:var(--teal-soft);border-color:#c7dfe1}
+  pre{background:#14151a;color:#d6f5d6;border-radius:12px;padding:16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;margin:10px 0}
+  .copy{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  th{background:var(--teal-soft);border-top:0}
+  .instructor{background:var(--teal-soft);border-radius:18px;padding:8px 28px 24px;margin:40px 0}
+  .instructor h2{margin-top:24px}
+  footer{padding:32px 0 64px;font-size:14px;color:var(--muted)}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}nav.toc ol{columns:1}}
+  .game-frame{background:#2b1d27;border-radius:14px;overflow:hidden;margin:16px 0}
+  .game-frame iframe{display:block;width:100%;aspect-ratio:1/1;max-height:640px;border:0}
+  kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="t" href="index.html">Alia M. Hall</a><a class="back" href="index.html#teaching">← Teaching</a></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Teaching kit · Interactive narrative</div>
+    <h1>Make a Bitsy Game</h1>
+    <p class="lede">Students build a small, playable story world in a free browser tool, with no code required. They learn to write for interaction: short lines, choices, places and consequences.</p>
+    <div class="meta">
+      <span class="chip">COM 346 Writing for Interactive Media</span>
+      <span class="chip">COM 323 Communication &amp; Technology</span>
+      <span class="chip t">No programming</span>
+      <span class="chip t">Two class sessions + one week</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+    <ol>
+      <li><a href="#play">Play the sample game</a></li>
+      <li><a href="#parts">The parts of a Bitsy game</a></li>
+      <li><a href="#open">Open the sample in the editor</a></li>
+      <li><a href="#steps">Student steps</a></li>
+      <li><a href="#assignment">Assignment &amp; rubric</a></li>
+      <li><a href="#instructor">Instructor guide</a></li>
+    </ol>
+  </nav>
+
+  <section id="play">
+    <h2>Play the sample game: <em>Sunflower Field</em></h2>
+    <p>Grandma Pearl asks you to catch five butterflies hidden in a sunflower field and the meadow to the east. Click the game, then use the <kbd>arrow keys</kbd> (or <kbd>W A S D</kbd>) to walk. Walk into characters to talk and into butterflies to catch them. On a phone, swipe.</p>
+    <div class="game-frame"><iframe src="sunflower-field.html" title="Sunflower Field, a Bitsy game" loading="lazy"></iframe></div>
+    <p style="font-size:15px;color:var(--muted)">Two rooms, five items, three characters, a branching conversation and an ending. Everything in it was made with features students can learn in one class.</p>
+  </section>
+
+  <section id="parts">
+    <h2>The parts of a Bitsy game</h2>
+    <div class="tools">
+      <div class="card"><h3>Rooms</h3><p>16 × 16 grids. <em>Sunflower Field</em> has two: "the field" and "the meadow."</p></div>
+      <div class="card"><h3>Tiles</h3><p>Scenery drawn on an 8 × 8 grid. Tiles can be walls (the sunflowers) or walk-through (grass, wildflowers).</p></div>
+      <div class="card"><h3>Avatar &amp; sprites</h3><p>The avatar is the player. Sprites are characters or objects that talk, like Grandma Pearl and the meadow sign.</p></div>
+      <div class="card"><h3>Items</h3><p>Things the player picks up and Bitsy counts, like the butterflies.</p></div>
+      <div class="card"><h3>Dialog</h3><p>What sprites and items say. Lists can shuffle lines or <strong>branch</strong>: Grandma says different things depending on how many butterflies you have.</p></div>
+      <div class="card"><h3>Exits &amp; endings</h3><p>Exits move the player between rooms; an ending closes the story.</p></div>
+    </div>
+  </section>
+
+  <section id="open">
+    <h2>Open the sample in the editor</h2>
+    <ol class="steps">
+      <li><strong>Download the game.</strong> Save <a href="sunflower-field.html" download>sunflower-field.html</a> (the playable game) or <a href="sunflower-field.bitsy" download>sunflower-field.bitsy</a> (the same game as plain text).</li>
+      <li><strong>Open the Bitsy editor.</strong> Go to <a href="https://make.bitsy.org" target="_blank" rel="noopener">make.bitsy.org</a>. It runs in the browser; there is nothing to install and no account.</li>
+      <li><strong>Load it.</strong> In the <em>game</em> window, click <em>save</em>, then <em>load game</em> for the .html file or <em>load data</em> for the .bitsy file.</li>
+      <li><strong>Explore and change something.</strong> Click Grandma Pearl in the room, then edit her words in the <em>dialog</em> window. Recolor the field in <em>colors</em>. Redraw a butterfly in <em>paint</em>. Press <em>play</em> to test.</li>
+      <li><strong>Save your version.</strong> Click <em>save game</em> to download a new .html file. That file is the whole game: it plays in any browser and can be posted on GitHub Pages or itch.io.</li>
+    </ol>
+    <div class="tip"><strong>Save often.</strong> Bitsy keeps work in the browser, which can be cleared. Students should click <em>save game</em> at the end of every session and keep the .html file.</div>
+  </section>
+
+  <section id="steps">
+    <h2>Student steps</h2>
+    <ol class="steps">
+      <li><strong>Plan on paper first.</strong> Sketch one or two rooms. Decide who the player is, what they want, and who or what they meet.</li>
+      <li><strong>Draw the world.</strong> Make 2–3 tiles (one wall, one decoration), your avatar and at least one sprite.</li>
+      <li><strong>Write the dialog.</strong> Give each sprite something to say. Keep lines short: one idea per text box.</li>
+      <li><strong>Add an item and a branch.</strong> Create an item to collect, then give a character a branching list that responds to it (for example, "if the player has 3 or more…").</li>
+      <li><strong>Connect rooms and add an ending.</strong> Use <em>exits &amp; endings</em> to link rooms and close the story.</li>
+      <li><strong>Playtest with a partner.</strong> Watch someone else play without helping. Note where they get stuck or confused, then revise.</li>
+      <li><strong>Publish.</strong> Click <em>save game</em> and post the .html file to GitHub Pages or itch.io, or submit it to Canvas.</li>
+    </ol>
+    <div class="tip t"><strong>Good to know about counting:</strong> when the player picks up an item, Bitsy shows the item's dialog <em>before</em> adding it to the count. That is why the sample's butterfly dialog says "That is 1 of 5" when the count is still 0. It is a small, memorable lesson in how software follows its own order of operations.</div>
+  </section>
+
+  <section id="assignment">
+    <h2>Assignment &amp; rubric</h2>
+    <h3>Prompt: "A Place That Matters"</h3>
+    <p>Make a short Bitsy game (2–3 rooms) about a real or imagined place that matters to you or your community. The player should collect or discover something, talk to at least two characters, and reach an ending. Write a 300-word designer's note explaining your choices: who the player is, what you want them to feel or understand, and how the interaction (not just the text) carries your message.</p>
+    <h3>Rubric (20 points)</h3>
+    <table>
+      <tr><th>Criteria</th><th>Strong</th><th>Developing</th></tr>
+      <tr><td>World &amp; visual design (4)</td><td>Rooms are readable; walls guide movement; drawings support the mood</td><td>Hard to tell what is walkable; drawings unrelated to the story</td></tr>
+      <tr><td>Interactive writing (6)</td><td>Short, purposeful lines; characters have distinct voices; at least one branch responds to the player</td><td>Long text blocks; no branching or player feedback</td></tr>
+      <tr><td>Structure &amp; playability (4)</td><td>Clear goal, working exits and ending; revised after playtesting</td><td>Player gets stuck or the ending can't be reached</td></tr>
+      <tr><td>Designer's note (6)</td><td>Explains audience, purpose and how the mechanics carry meaning</td><td>Describes the game without reflecting on choices</td></tr>
+    </table>
+  </section>
+
+  <div class="instructor" id="instructor">
+    <h2>Instructor guide</h2>
+    <h3>Learning goals</h3>
+    <ul>
+      <li>Apply audience, purpose and concision to writing for interactive media.</li>
+      <li>Design a simple interactive structure with goals, feedback and an ending.</li>
+      <li>Use branching logic (if / else) without writing code.</li>
+      <li>Playtest, revise and publish a digital project for a public audience.</li>
+    </ul>
+
+    <h3>Before class</h3>
+    <ul>
+      <li>Play <em>Sunflower Field</em> once, then open it in the editor and change one line of Grandma Pearl's dialog so you can demo the workflow.</li>
+      <li>Bitsy works best on laptops or desktops in Chrome, Firefox or Edge. Phones can play games but are hard to build on.</li>
+    </ul>
+
+    <h3>Session 1 (75 min): play, take apart, remix</h3>
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>10 min</td><td>Everyone plays <em>Sunflower Field</em>. Quick discussion: what did you want, and how did the game tell you?</td></tr>
+      <tr><td>20 min</td><td>Demo: load the sample in the editor and tour rooms, paint, dialog, colors, and exits &amp; endings.</td></tr>
+      <tr><td>30 min</td><td>Remix challenge in pairs: change the palette, redraw the butterfly as something else, and rewrite Grandma's lines in a new voice.</td></tr>
+      <tr><td>15 min</td><td>Students sketch their own "A Place That Matters" plan on paper.</td></tr>
+    </table>
+
+    <h3>Session 2 (75 min): build and playtest</h3>
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>45 min</td><td>Build: rooms, drawings, dialog, one item with a branching response.</td></tr>
+      <tr><td>20 min</td><td>Silent playtests: a partner plays while the designer takes notes without helping.</td></tr>
+      <tr><td>10 min</td><td>Revision plan and <em>save game</em> check before leaving.</td></tr>
+    </table>
+
+    <h3>Discussion questions</h3>
+    <ol>
+      <li>How is writing a character's line in a game different from writing dialog in a story or script?</li>
+      <li>What did your game teach the player without using words?</li>
+      <li>Whose places, stories and voices tend to appear in video games? What changes when you design the world?</li>
+    </ol>
+
+    <h3>Troubleshooting</h3>
+    <table>
+      <tr><th>Problem</th><th>Fix</th></tr>
+      <tr><td>Work disappeared</td><td>Bitsy stores drafts in the browser. Save the .html at the end of every session; reopen it with <em>load game</em>.</td></tr>
+      <tr><td>Player walks through walls</td><td>Select the tile in <em>paint</em> and turn on its wall setting, or check the room's wall view.</td></tr>
+      <tr><td>A count seems off by one</td><td>Item dialog runs before the item is added. Branch on the count <em>before</em> pickup (see the sample's butterfly dialog).</td></tr>
+      <tr><td>Exit doesn't work</td><td>Make sure the exit square isn't a wall tile and the destination square is open.</td></tr>
+    </table>
+
+    <h3>Extensions</h3>
+    <ul>
+      <li><strong>Pair with distant reading:</strong> after the <a href="reading-the-archive.html">Reading the Archive</a> kit, students build a small game that gives voice to a story they could not find in the archive.</li>
+      <li><strong>Next step to code:</strong> students who want more can open the game's .html file in Visual Studio Code, see the game data inside, and publish their own GitHub Pages site.</li>
+      <li><strong>Accessibility:</strong> include a short text summary of the game and its controls wherever it is posted.</li>
+    </ul>
+  </div>
+</main>
+
+<footer><div class="wrap">Created by Alia M. Hall. Bitsy is a free, open-source game maker by Adam Le Doux and contributors (MIT License).</div></footer>
+</body>
+</html>
