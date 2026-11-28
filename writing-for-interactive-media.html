@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COM 346 Writing for Interactive Media: Course Design | Alia M. Hall</title>
+<meta name="description" content="A course design for COM 346 Writing for Interactive Media: the best tool for each strand, a 15-week sequence, assignments and instructor notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1c1b22;--muted:#5d5a66;--line:#e4e0d8;--paper:#fbf9f5;--card:#fff;--accent:#7a2e3a;--accent-soft:#f3e6e8;--teal:#1f5c63;--teal-soft:#e3eff0;--gold-soft:#fff6e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  a{color:var(--accent)} a:hover{color:var(--teal)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  header.top .t{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none;color:var(--ink)}
+  header.top a.back{font-size:14px;text-decoration:none;color:var(--muted)}
+  .hero{padding:56px 0 32px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal)}
+  h1{font-family:Fraunces,serif;font-size:clamp(36px,5.5vw,52px);line-height:1.08;margin:10px 0 14px}
+  .lede{font-size:19px;color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+  .chip.t{background:var(--teal-soft);color:var(--teal)}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:8px 0 8px;font-size:15px}
+  nav.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:32px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 16px}
+  h3{font-size:18px;margin:26px 0 8px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .embed{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+  .embed .cap{padding:10px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .embed iframe{display:block;width:100%;height:420px;border:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+  ol.steps strong{display:block}
+  .tip{background:var(--gold-soft);border:1px solid #f1dfb0;border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
+  .tip.t{background:var(--teal-soft);border-color:#c7dfe1}
+  pre{background:#14151a;color:#d6f5d6;border-radius:12px;padding:16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;margin:10px 0}
+  .copy{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  th{background:var(--teal-soft);border-top:0}
+  .instructor{background:var(--teal-soft);border-radius:18px;padding:8px 28px 24px;margin:40px 0}
+  .instructor h2{margin-top:24px}
+  footer{padding:32px 0 64px;font-size:14px;color:var(--muted)}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}nav.toc ol{columns:1}}
+
+  .pick{border:2px solid var(--accent);background:#fff;border-radius:16px;padding:22px 24px;margin:18px 0}
+  .pick .tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .pick h3{font-family:Fraunces,serif;font-size:24px;margin:10px 0 6px}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  #why .tools{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .unit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;border-top:5px solid var(--teal)}
+  .unit .wk{font-size:13px;color:var(--teal);font-weight:600}
+  .unit h3{margin:4px 0 6px;font-size:17px}
+  .unit p{margin:0;font-size:14.5px;color:var(--muted)}
+  .unit:nth-child(2){border-top-color:var(--accent)} .unit:nth-child(3){border-top-color:#a0712b} .unit:nth-child(4){border-top-color:#4a6b2f} .unit:nth-child(5){border-top-color:#5d5a66}
+  td a{font-weight:500}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="t" href="index.html">Alia M. Hall</a><a class="back" href="index.html#teaching">← Teaching</a></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Course design · The University of Tampa</div>
+    <h1>COM 346 Writing for Interactive Media</h1>
+    <p class="lede">The course explores the practice and theory of writing for interactive media: hypertext and hypermedia, narrative games, critical games, and location-based media. This plan teaches each strand with a free tool that non-programmers can learn in one class session.</p>
+    <div class="meta"><span class="chip">Twine</span><span class="chip">Bitsy</span><span class="chip">StoryMapJS</span><span class="chip t">GitHub Pages</span><span class="chip t">No coding required</span></div>
+  </div>
+
+  <nav class="toc"><strong>On this page</strong>
+    <ol><li><a href="#best">The best system to use</a></li><li><a href="#map">A tool for each strand</a></li><li><a href="#why">Why not other tools</a></li><li><a href="#weeks">15-week sequence</a></li><li><a href="#assign">Assignments and grading</a></li><li><a href="#readings">Core readings</a></li><li><a href="#instructor">Instructor notes</a></li></ol>
+  </nav>
+
+  <section id="best">
+    <h2>The best system to use</h2>
+    <div class="pick">
+      <span class="tag">Primary tool</span>
+      <h3>Twine 2</h3>
+      <p style="margin:0">Twine is the best single system for this course because it is a writing tool first. Students write passages in plain language and link them with double brackets, and Twine draws the story as a map of boxes and arrows. That map makes structure visible, which is the main idea of hypertext. Twine is free, open source and runs in any browser or as a desktop app. A finished story publishes as one HTML file that opens anywhere and posts to GitHub Pages.</p>
+    </div>
+    <p>Twine carries the hypertext unit and returns in the critical games unit. Bitsy adds a visual, spatial layer for game writing, and StoryMapJS adds place. All three are free, need no installation, and export work students can keep.</p>
+    <div class="tip"><strong>Story format:</strong> use Harlowe, Twine's default. Its formatting reads like ordinary text, and students can add a variable (for example, keeping score) without learning a programming language.</div>
+  </section>
+
+  <section id="map">
+    <h2>A tool for each strand</h2>
+    <table>
+      <tr><th>Catalog strand</th><th>Tool</th><th>What students make</th><th>How it is shared</th></tr>
+      <tr><td><strong>Hypertext and hypermedia</strong></td><td><a href="https://twinery.org" target="_blank" rel="noopener">Twine 2</a></td><td>A branching story of 15–25 passages with images, sound or video</td><td>Publish to file → one HTML page</td></tr>
+      <tr><td><strong>Narrative games</strong></td><td><a href="https://make.bitsy.org" target="_blank" rel="noopener">Bitsy</a></td><td>A 2–3 room game with characters, dialogue and an ending</td><td>Download → one HTML page. <a href="make-a-bitsy-game.html">Teaching kit</a></td></tr>
+      <tr><td><strong>Critical games</strong></td><td>Twine or Bitsy (student choice)</td><td>A short game that makes an argument about a system, such as surveillance, work or access</td><td>One HTML page plus a 500-word designer statement</td></tr>
+      <tr><td><strong>Location-based media</strong></td><td><a href="https://storymap.knightlab.com" target="_blank" rel="noopener">StoryMapJS</a> (Knight Lab)</td><td>A map story of 8–12 stops about a place in Tampa</td><td>Share link or embed code</td></tr>
+      <tr><td><strong>Publishing</strong></td><td><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></td><td>A course portfolio that collects all four projects</td><td>Public web address</td></tr>
+    </table>
+    <p style="font-size:15px;color:var(--muted)">For reading interactive texts at a distance, the <a href="reading-the-archive.html">Voyant Tools kit</a> works as an add-on: students can export a Twine story's text and compare word patterns across branches.</p>
+  </section>
+
+  <section id="why">
+    <h2>Why not other tools</h2>
+    <div class="tools">
+      <div class="card"><h3>Ink and Inky</h3><p>Powerful and used in commercial games, but its syntax looks like code. Better for an advanced follow-up course.</p></div>
+      <div class="card"><h3>Ren'Py</h3><p>Good for visual novels, but it needs a download and Python-style scripting.</p></div>
+      <div class="card"><h3>Unity or Unreal</h3><p>Industry engines that require programming. Students spend the semester on the engine, not the writing.</p></div>
+      <div class="card"><h3>Google Sites or Canva</h3><p>Easy, but links between pages do not build a branching structure, so students cannot see or plan the story's shape.</p></div>
+    </div>
+  </section>
+
+  <section id="weeks">
+    <h2>15-week sequence</h2>
+    <div class="units">
+      <div class="unit"><div class="wk">Weeks 1–4</div><h3>Hypertext and hypermedia</h3><p>Read early hypertext fiction, map its structure, then write a branching story in Twine and add media.</p></div>
+      <div class="unit"><div class="wk">Weeks 5–8</div><h3>Narrative games</h3><p>Play and take apart <a href="sunflower-field.html"><em>Sunflower Field</em></a>, then build a Bitsy game about a place that matters.</p></div>
+      <div class="unit"><div class="wk">Weeks 9–11</div><h3>Critical games</h3><p>Study how rules make arguments, then design a game that critiques a system and write a designer statement.</p></div>
+      <div class="unit"><div class="wk">Weeks 12–14</div><h3>Location-based media</h3><p>Research a Tampa site, gather photos and sources, and build a StoryMapJS tour.</p></div>
+      <div class="unit"><div class="wk">Week 15</div><h3>Portfolio and showcase</h3><p>Publish all work on GitHub Pages, play each other's games and present one project.</p></div>
+    </div>
+  </section>
+
+  <section id="assign">
+    <h2>Assignments and grading</h2>
+    <table>
+      <tr><th>Assignment</th><th>Points</th><th>What it shows</th></tr>
+      <tr><td>Twine hypertext story</td><td>20</td><td>Branching structure, meaningful choices, use of media</td></tr>
+      <tr><td>Bitsy narrative game</td><td>20</td><td>Character, setting, dialogue and an ending</td></tr>
+      <tr><td>Critical game and designer statement</td><td>20</td><td>An argument carried by rules and choices, explained in writing</td></tr>
+      <tr><td>StoryMapJS place story</td><td>20</td><td>Research, sourced images and writing tied to real locations</td></tr>
+      <tr><td>GitHub Pages portfolio and showcase</td><td>10</td><td>Publishing, reflection and presentation</td></tr>
+      <tr><td>Play-test reports (4)</td><td>10</td><td>Structured feedback on classmates' drafts</td></tr>
+    </table>
+    <h3>Shared rubric criteria</h3>
+    <ul>
+      <li><strong>Structure:</strong> choices and paths have purpose, and the reader can tell what each choice does.</li>
+      <li><strong>Writing:</strong> clear, concise, written for a reader who clicks, moves or walks.</li>
+      <li><strong>Critical thinking:</strong> the work considers who is represented, who is left out and what the design asks of the user.</li>
+      <li><strong>Accessibility:</strong> alt text for images, readable color contrast, captions or transcripts for audio and video.</li>
+    </ul>
+  </section>
+
+  <section id="readings">
+    <h2>Core readings</h2>
+    <ul>
+      <li>Espen J. Aarseth, <em>Cybertext: Perspectives on Ergodic Literature</em> (1997)</li>
+      <li>Janet H. Murray, <em>Hamlet on the Holodeck</em> (1997)</li>
+      <li>Ian Bogost, <em>Persuasive Games: The Expressive Power of Videogames</em> (2007)</li>
+      <li>Mary Flanagan, <em>Critical Play: Radical Game Design</em> (2009)</li>
+      <li>Anna Anthropy, <em>Rise of the Videogame Zinesters</em> (2012)</li>
+    </ul>
+    <p style="font-size:15px;color:var(--muted)">Works to play and discuss include Michael Joyce's <em>afternoon, a story</em> (1987), Shelley Jackson's <em>Patchwork Girl</em> (1995), and free Twine and Bitsy games on itch.io chosen by the instructor.</p>
+  </section>
+
+  <div class="instructor" id="instructor">
+    <h2>Instructor notes</h2>
+    <h3>Before the semester</h3>
+    <ul>
+      <li>Twine's browser version saves stories in the browser's storage. Have students use <strong>Library → Archive</strong> at the end of every class and keep the file in their cloud drive.</li>
+      <li>StoryMapJS needs a Google account to save. Students without one can draft in a shared slide deck first.</li>
+      <li>Bitsy saves in the browser too. Students download the game file after each session.</li>
+      <li>Create a GitHub Classroom or a simple class repository template for the portfolio.</li>
+    </ul>
+    <h3>Each tool's first session (75 minutes)</h3>
+    <ol>
+      <li>Play a finished example for 10 minutes.</li>
+      <li>Open it in the editor and find the parts together (passages and links, rooms and dialogue, slides and map points).</li>
+      <li>Students make a three-step version of their own.</li>
+      <li>Pair play-test, then save and back up before leaving.</li>
+    </ol>
+    <h3>AI policy</h3>
+    <p>Students may use AI to brainstorm or troubleshoot, but they write all passages and dialogue themselves. A short process note with each project explains any AI use, keeping a human in the loop.</p>
+    <h3>Connections to the major</h3>
+    <p>The critical games unit draws on COM 323 Communication and Technology. The portfolio prepares students for MASEM and UX Media Lab work, where they can carry these projects into interactive design and VR/XR.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">Course design by Alia M. Hall, based on the University of Tampa catalog description of COM 346. Twine was created by Chris Klimas. Bitsy was created by Adam Le Doux. StoryMapJS is made by Northwestern University's Knight Lab.</div></footer>
+</body>
+</html>

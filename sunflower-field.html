@@ -9,7 +9,9 @@
 <title>Sunflower Field</title>
 
 <script type="text/bitsyGameData" id="exportedGameData">
-Sunflower Field
+"""
+{wvy}Sunflower Field{/wvy}{br}(press an arrow key){pg}HOW TO PLAY: walk with the{br}arrow keys. On a phone, swipe.{pg}Walk into a butterfly{br}to catch it.{pg}Catch all 5 butterflies,{br}then show Grandma Pearl.
+"""
 
 # BITSY VERSION 8.12
 
@@ -25,6 +27,7 @@ PAL 0
 70,35,60
 45,95,50
 240,140,50
+40,80,190
 NAME sunflower field
 
 PAL 1
@@ -33,6 +36,7 @@ PAL 1
 70,35,60
 60,115,60
 170,120,210
+40,80,190
 NAME meadow
 
 ROOM 0
@@ -122,27 +126,36 @@ NAME wildflower
 COL 3
 
 SPR A
-00111100
-01111110
-01011010
+00011000
 00111100
 00011000
 01111110
+10111101
 00111100
 00100100
+00100100
+>
+00011000
+00111100
+00011000
+01111110
+10111101
+00111100
+00100100
+01000010
 NAME you
 POS 0 7,12
-COL 2
+COL 5
 
 SPR a
+00011000
 00111100
-01111110
-01011010
-01111110
 00111100
-01111110
-11111111
-01100110
+00011000
+00111101
+01111101
+11111101
+01111101
 NAME grandma pearl
 DLG 3
 POS 0 4,3
@@ -209,7 +222,7 @@ DLG 1
 NAME butterfly dialog
 
 DLG 2
-THE MEADOW. Quiet feet catch the most butterflies.
+THE MEADOW. Two butterflies rest here. Walk into them to catch them, then head back west to Grandma Pearl.
 NAME sign dialog
 
 DLG 3
@@ -220,10 +233,11 @@ DLG 3
     Let them go now. They know their way home, and so do you.{end}
     Thank you for playing Sunflower Field.
   - {item "butterfly"} >= 1 ?
-    You have {print {item "butterfly"}} so far. Keep looking. Some are resting in the meadow to the east.
+    You have {print {item "butterfly"}} of 5 so far. Keep looking! The gap on the east side leads to the meadow.
   - else ?
     Hey there! The sunflowers are tall this year, and the butterflies are everywhere.
-    Can you catch five of them for me? Walk slowly. Some are hiding in the meadow to the east.
+    Can you catch five of them for me? Just walk right into one to catch it.
+    Three are here in the field. Two more are in the meadow. Go through the gap on the east side.
 }
 """
 NAME grandma dialog
