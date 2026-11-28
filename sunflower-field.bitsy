@@ -1,5 +1,5 @@
 """
-{wvy}Sunflower Field{/wvy}{br}(press an arrow key){pg}HOW TO PLAY: walk with the{br}arrow keys. On a phone, swipe.{pg}Walk into a butterfly{br}to catch it.{pg}Catch all 5 butterflies,{br}then show Grandma Pearl.
+{wvy}Sunflower Field{/wvy}{br}(press an arrow key){pg}HOW TO PLAY: walk with the{br}arrow keys. On a phone, swipe.{pg}Walk into a butterfly{br}to catch it.{pg}3 butterflies are in this field.{br}2 more are in the meadow.{pg}To reach the meadow, follow the{br}path out the gap on the right.{pg}Grandma Pearl is in the top-left{br}corner. Walk into her to talk.{pg}Catch all 5 butterflies,{br}then bring them to her!
 """
 
 # BITSY VERSION 8.12
@@ -36,7 +36,7 @@ a,0,a,0,0,0,b,0,0,0,0,0,0,a,0,a
 a,0,0,0,0,0,0,0,a,a,0,0,0,0,0,a
 a,b,0,0,0,0,0,0,a,a,0,0,b,0,0,a
 a,0,0,0,b,0,0,0,0,0,0,0,0,0,0,a
-a,0,0,0,0,0,0,0,0,0,0,b,0,0,0,0
+a,0,0,0,0,0,0,0,0,0,0,b,d,d,d,0
 a,0,a,a,0,0,0,b,0,0,0,0,0,0,0,a
 a,0,a,a,0,0,0,0,0,0,a,a,a,0,0,a
 a,0,0,0,0,b,0,0,0,0,0,0,0,0,b,a
@@ -61,7 +61,7 @@ a,0,c,0,0,0,0,0,a,0,0,0,0,0,0,a
 a,0,0,0,0,c,0,a,a,a,0,c,0,0,c,a
 a,0,0,0,0,0,0,0,a,0,0,0,0,0,0,a
 a,0,0,0,c,0,0,0,0,0,0,0,c,0,0,a
-0,0,0,0,0,0,0,c,0,0,0,0,0,0,0,a
+0,d,d,d,0,0,0,c,0,0,0,0,0,0,0,a
 a,0,c,0,0,0,0,0,0,0,c,0,0,0,0,a
 a,0,0,0,0,c,0,0,0,0,0,0,0,c,0,a
 a,0,0,0,0,0,0,a,a,0,0,0,0,0,0,a
@@ -114,6 +114,18 @@ TIL c
 NAME wildflower
 COL 3
 
+TIL d
+00000000
+00000000
+00000000
+01100110
+01100110
+00000000
+00000000
+00000000
+NAME path
+COL 4
+
 SPR A
 00011000
 00111100
@@ -165,6 +177,20 @@ DLG 2
 POS 1 2,5
 COL 2
 
+SPR c
+11111111
+10000101
+10111111
+10000101
+11111111
+00011000
+00011000
+00011000
+NAME field sign
+DLG 4
+POS 0 14,6
+COL 2
+
 ITM 0
 00000000
 01100110
@@ -201,18 +227,22 @@ DLG 1
   - {item "butterfly"} == 1 ?
     That is 2 of 5.
   - {item "butterfly"} == 2 ?
-    That is 3 of 5.
+    That is 3 of 5. Look in the field and the meadow (the path on the right side).
   - {item "butterfly"} == 3 ?
-    That is 4 of 5.
+    That is 4 of 5. Just one more!
   - else ?
-    That is 5 of 5! Go show Grandma Pearl.
+    That is 5 of 5! Bring them to Grandma Pearl in the top-left corner of the sunflower field.
 }
 """
 NAME butterfly dialog
 
 DLG 2
-THE MEADOW. Two butterflies rest here. Walk into them to catch them, then head back west to Grandma Pearl.
+THE MEADOW. Two butterflies rest here. Walk into them to catch them, then go back through the gap on the left. Grandma Pearl waits in the top-left corner of the field.
 NAME sign dialog
+
+DLG 4
+TO THE MEADOW → 2 butterflies rest there. Follow the path through the gap.
+NAME field sign dialog
 
 DLG 3
 """
@@ -222,11 +252,11 @@ DLG 3
     Let them go now. They know their way home, and so do you.{end}
     Thank you for playing Sunflower Field.
   - {item "butterfly"} >= 1 ?
-    You have {print {item "butterfly"}} of 5 so far. Keep looking! The gap on the east side leads to the meadow.
+    You have {print {item "butterfly"}} of 5 so far. Keep looking! The path on the right side leads to the meadow.
   - else ?
     Hey there! The sunflowers are tall this year, and the butterflies are everywhere.
     Can you catch five of them for me? Just walk right into one to catch it.
-    Three are here in the field. Two more are in the meadow. Go through the gap on the east side.
+    Three are here in the field. Two more are in the meadow. Follow the path out the gap on the right side.
 }
 """
 NAME grandma dialog
