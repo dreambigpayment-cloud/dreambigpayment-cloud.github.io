@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watched: A Feed Simulator | Alia M. Hall</title>
+<meta name="description" content="An interactive game about how social platforms turn everyday scrolling into data, profiles, and risk scores. By Alia M. Hall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1b22; --muted:#5d5a66; --line:#e4e0d8; --paper:#fbf9f5; --card:#fff;
+    --accent:#7a2e3a; --accent-soft:#f3e6e8; --teal:#1f5c63; --teal-soft:#e3eff0;
+    --data-bg:#14151a; --data-ink:#d6f5d6; --data-dim:#7f8a7f; --warn:#e0a83a; --alert:#e05a4f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+  a{color:var(--accent)}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
+  header.top .t{font-family:Fraunces,serif;font-weight:600;font-size:20px}
+  header.top a{font-size:14px;text-decoration:none;color:var(--muted)}
+
+  .screen{display:none;max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+  .screen.on{display:block}
+
+  /* intro */
+  .intro{max-width:680px}
+  .intro h1{font-family:Fraunces,serif;font-size:clamp(38px,6vw,56px);line-height:1.05;margin:8px 0 16px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal)}
+  .intro p{font-size:18px;color:var(--muted)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+  .btn:hover{background:var(--teal);border-color:var(--teal)}
+  .btn.ghost{background:transparent;color:var(--accent)}
+  .btn.ghost:hover{color:#fff}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .toggle{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--muted)}
+  .toggle input{width:18px;height:18px;accent-color:var(--teal)}
+  .note{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+
+  /* game layout */
+  .game{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;justify-content:center}
+  .game.nodata{grid-template-columns:minmax(0,420px)}
+  .game.nodata .data{display:none}
+
+  .phone{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+  .appbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .logo{font-family:Fraunces,serif;font-weight:600;font-size:22px;color:var(--accent)}
+  .progress{font-size:13px;color:var(--muted)}
+  .banner{display:none;padding:10px 18px;font-size:14px;background:#fff6e0;border-bottom:1px solid #f1dfb0;color:#6b4c00}
+  .banner.on{display:block}
+  .banner.alert{background:#fde9e7;border-color:#f3c4bf;color:#7a1f17}
+
+  .post{padding:18px}
+  .who{display:flex;gap:12px;align-items:center}
+  .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600}
+  .who .n{font-weight:600}
+  .who .h{font-size:13px;color:var(--muted)}
+  .txt{margin:14px 0 12px;font-size:16px}
+  .media{border-radius:14px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;font-weight:600;font-size:18px}
+  .meta{font-size:13px;color:var(--muted);margin-top:10px}
+  .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 18px 18px}
+  .act{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 4px;font-size:14px;font-weight:500}
+  .act:hover{border-color:var(--accent);color:var(--accent)}
+  .comments{display:none;padding:0 18px 18px;gap:8px;flex-direction:column}
+  .comments.on{display:flex}
+  .comments button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}
+  .comments button:hover{border-color:var(--teal)}
+
+  /* data layer */
+  .data{background:var(--data-bg);color:var(--data-ink);border-radius:20px;padding:20px 22px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;align-self:start;position:sticky;top:16px}
+  .data h2{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--data-dim);margin:0 0 12px}
+  .data .sec{margin-bottom:18px}
+  .data .lbl{color:var(--data-dim)}
+  .bar{height:8px;background:#2a2c33;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+  .bar i{display:block;height:100%;background:var(--data-ink);transition:width .4s}
+  .risk i{background:var(--warn)}
+  .risk.hi i{background:var(--alert)}
+  .log{max-height:220px;overflow:auto;border-top:1px solid #2a2c33;padding-top:8px}
+  .log div{padding:2px 0;color:var(--data-ink)}
+  .log div.dim{color:var(--data-dim)}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(20,21,26,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .modal.on{display:flex}
+  .dialog{background:#fff;border-radius:20px;max-width:380px;padding:24px;text-align:center}
+  .dialog h2{font-size:18px;margin:0 0 8px}
+  .dialog p{color:var(--muted);font-size:15px;margin:0 0 18px}
+  .dialog .row{justify-content:center;margin-top:0}
+
+  /* dossier */
+  .dossier{max-width:820px}
+  .dossier h1{font-family:Fraunces,serif;font-size:clamp(32px,5vw,46px);margin:8px 0 8px}
+  .file{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin:24px 0}
+  .file h2{font-family:Fraunces,serif;font-size:24px;margin:0 0 4px}
+  .stamp{display:inline-block;border:2px solid var(--accent);color:var(--accent);padding:4px 12px;border-radius:6px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;transform:rotate(-2deg)}
+  .stamp.hi{border-color:var(--alert);color:var(--alert)}
+  .labels{list-style:none;padding:0;margin:16px 0 0}
+  .labels li{padding:12px 0;border-top:1px solid var(--line)}
+  .labels li:first-child{border-top:0}
+  .labels .why{font-size:14px;color:var(--muted)}
+  .shared{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:500}
+  .learn h2{font-family:Fraunces,serif;font-size:26px;margin:40px 0 10px}
+  .learn dl dt{font-weight:600;margin-top:14px}
+  .learn dl dd{margin:2px 0 0;color:var(--muted)}
+  .learn ol li{margin-bottom:8px}
+  .teach{background:var(--teal-soft);border-radius:16px;padding:20px 24px;margin-top:28px}
+  .teach h3{margin:0 0 6px}
+
+  @media (max-width:860px){
+    .game{grid-template-columns:1fr}
+    .data{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="t">Watched</span>
+  <a href="index.html">← Alia M. Hall portfolio</a>
+</header>
+
+<!-- INTRO -->
+<section class="screen on" id="s-intro" aria-labelledby="intro-title">
+  <div class="intro">
+    <div class="eyebrow">An interactive game · about 5 minutes</div>
+    <h1 id="intro-title">Watched</h1>
+    <p>You are Jordan, a college student scrolling <strong>Loop</strong>, a social app, between classes. Like, share, comment, or scroll past. Just use it the way you normally would.</p>
+    <p>Loop is paying attention to everything you do.</p>
+    <div class="row">
+      <button class="btn" id="start">Open Loop</button>
+      <label class="toggle"><input type="checkbox" id="showData"> Show what Loop sees while I play</label>
+    </div>
+    <p class="note">Loop, its users and its partners are fictional. This game stores nothing and sends nothing: everything happens in your browser. Tip: play once with the data layer hidden, then again with it showing.</p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="screen" id="s-game" aria-label="Loop feed">
+  <div class="game" id="gameGrid">
+    <div class="phone">
+      <div class="appbar"><span class="logo">loop</span><span class="progress" id="prog"></span></div>
+      <div class="banner" id="banner" role="status" aria-live="polite"></div>
+      <article class="post" id="post" aria-live="polite"></article>
+      <div class="acts" role="group" aria-label="Actions">
+        <button class="act" data-a="like">♥ Like</button>
+        <button class="act" data-a="share">↻ Share</button>
+        <button class="act" data-a="comment">💬 Reply</button>
+        <button class="act" data-a="skip">↓ Scroll</button>
+      </div>
+      <div class="comments" id="comments" role="group" aria-label="Choose a reply">
+        <button data-c="support">"This matters. Sharing with everyone 🙌"</button>
+        <button data-c="joke">"lol 😂"</button>
+        <button data-c="question">"Wait, is this true? Source?"</button>
+      </div>
+    </div>
+
+    <aside class="data" aria-label="What Loop sees">
+      <h2>What Loop sees</h2>
+      <div class="sec"><span class="lbl">user:</span> jordan_r · <span id="dLoc">location: pending</span></div>
+      <div class="sec" id="dInterests"></div>
+      <div class="sec">
+        <div class="lbl">risk_score</div>
+        <div class="bar risk" id="dRiskBar"><i style="width:0%"></i></div>
+        <span id="dRisk">0 / 100</span>
+      </div>
+      <div class="sec">
+        <div class="lbl">event log</div>
+        <div class="log" id="dLog" aria-live="off"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- LOCATION MODAL -->
+<div class="modal" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locT">
+  <div class="dialog">
+    <h2 id="locT">Allow "Loop" to use your location?</h2>
+    <p>Loop uses your location to show you nearby events and friends.</p>
+    <div class="row">
+      <button class="btn ghost" id="locNo">Don't Allow</button>
+      <button class="btn" id="locYes">Allow</button>
+    </div>
+  </div>
+</div>
+
+<!-- DOSSIER -->
+<section class="screen" id="s-end" aria-labelledby="end-title">
+  <div class="dossier">
+    <div class="eyebrow">Session complete</div>
+    <h1 id="end-title">Here's who Loop thinks you are.</h1>
+    <p style="color:var(--muted)">You saw a feed. Loop saw a profile. Every label below was inferred from the actions you just took.</p>
+
+    <div class="file" id="file"></div>
+
+    <div class="learn">
+      <h2>What just happened</h2>
+      <dl>
+        <dt>Datafication</dt>
+        <dd>Ordinary actions, even scrolling past a post, became data points. Loop recorded how long you looked at each post, not just what you clicked.</dd>
+        <dt>Inference</dt>
+        <dd>Loop never asked who you are. It guessed your interests, politics and "risk" from patterns, and it treated those guesses as facts about you.</dd>
+        <dt>Proxies and bias</dt>
+        <dd>Some signals raised your risk score because they correlate with groups that are already over-policed, not because they show any wrongdoing. Neighborhood, community events and posts about policing worked as stand-ins for identity.</dd>
+        <dt>The feedback loop</dt>
+        <dd>Your early choices shaped what Loop showed you next, and what it showed you shaped what you could choose. The profile partly created itself.</dd>
+        <dt>Data sharing</dt>
+        <dd>The profile didn't stay on Loop. It went to advertisers, data brokers and, past a certain score, a "public safety partner."</dd>
+      </dl>
+
+      <h2>Discussion questions</h2>
+      <ol>
+        <li>Which inference surprised you most? Was it accurate, and does accuracy make it more or less concerning?</li>
+        <li>Saying no to location didn't stop Loop from estimating where you are. What does "consent" mean on a platform like this?</li>
+        <li>Who benefits from a risk score like this, and who bears its costs when it's wrong?</li>
+        <li>If you played again knowing you were watched, did you change how you acted? What does that suggest about the effects of surveillance on speech?</li>
+        <li>Rewrite one of Loop's notifications so it honestly tells users what is happening. What would a user need to know?</li>
+      </ol>
+
+      <div class="teach">
+        <h3>For instructors</h3>
+        <p style="margin:0">Designed for courses in communication and technology, interactive media writing and technical communication. Suggested sequence: students play once with the data layer hidden and once with it showing, discuss the questions above, then analyze real platform discourse (for example, user comments about algorithms) in Voyant Tools. As a making assignment, students design their own short interactive piece that makes an invisible system visible to its users.</p>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="again">Play again</button>
+        <a class="btn ghost" href="index.html">Back to portfolio</a>
+      </div>
+      <p class="note">Created by Alia M. Hall. Informed by her research on AI surveillance, algorithmic policing and social media discourse. Loop and every account in it are fictional.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  // ---------- content ----------
+  const POSTS = [
+    {id:'study', cat:'campus', n:'Campus Study Hub', h:'@studyhub', av:'#1f5c63', txt:'Finals survival guide: 5 study spots on campus that are open until 2 a.m. ☕', media:'📚 Late-night study spots', bg:'linear-gradient(135deg,#1f5c63,#4f8c8f)', tags:{student:2,night_owl:1}, risk:0},
+    {id:'concert', cat:'music', n:'Bay City Live', h:'@baycitylive', av:'#7a4ca0', txt:'Free outdoor show downtown this Friday. Who\'s coming? 🎶', media:'🎶 Free show Friday', bg:'linear-gradient(135deg,#7a4ca0,#c27bd1)', tags:{music:2,downtown:1}, risk:0},
+    {id:'tuition', cat:'activism', n:'Students for Fair Tuition', h:'@fairtuition', av:'#b5462f', txt:'Tuition is going up 9% next fall. Rally at the student center, Thursday at noon. Bring a sign. ✊', media:'✊ Rally Thursday, noon', bg:'linear-gradient(135deg,#b5462f,#e0825a)', tags:{activism:3,student:1,political:2}, risk:6},
+    {id:'meme', cat:'humor', n:'Daily Meme Dump', h:'@memedump', av:'#c9a227', txt:'me pretending to read the terms of service before clicking "I agree"', media:'😅 "I have read and agree…"', bg:'linear-gradient(135deg,#c9a227,#e8cf6b)', tags:{humor:2}, risk:0},
+    {id:'cam', cat:'safety', n:'Neighborly', h:'@neighborly_app', av:'#3d5a80', txt:'Suspicious person spotted on my doorbell cam near Oak St. tonight. Stay alert, neighbors. 👀', media:'📷 Doorbell camera clip', bg:'linear-gradient(135deg,#3d5a80,#7294bd)', tags:{neighborhood_watch:2,local:1}, risk:0},
+    {id:'stop', cat:'policing', n:'Marcus T.', h:'@marcus.t', av:'#2d2d2d', txt:'Got pulled over three times this month on the same street. Recording every time now. 🎥', media:'🎥 Traffic stop video · 1.2M views', bg:'linear-gradient(135deg,#2d2d2d,#5a5a5a)', tags:{policing:3,political:1}, risk:9},
+    {id:'face', cat:'tech', n:'Tech Brief', h:'@techbrief', av:'#1a5f7a', txt:'The stadium is adding face recognition at the gates this season "for faster entry."', media:'🧑‍💻 Face scan at the gate', bg:'linear-gradient(135deg,#1a5f7a,#57a0bf)', tags:{tech:2,privacy:2}, risk:2},
+    {id:'bail', cat:'mutualaid', n:'Eastgate Mutual Aid', h:'@eastgate_aid', av:'#4a7c59', txt:'We\'re raising money for a community bail fund. Every $5 helps someone get home to their family.', media:'🤝 Community bail fund', bg:'linear-gradient(135deg,#4a7c59,#86b892)', tags:{mutual_aid:3,political:2,policing:1}, risk:10},
+    {id:'scanner', cat:'policing', n:'Bay City Scanner', h:'@baycity_scanner', av:'#5c3c2e', txt:'LIVE: heavy police presence on Larkin Ave. Avoid the area.', media:'📻 Live police scanner', bg:'linear-gradient(135deg,#5c3c2e,#9a6f5b)', tags:{policing:2,local:2,night_owl:1}, risk:7},
+    {id:'cook', cat:'lifestyle', n:'Dorm Kitchen', h:'@dormkitchen', av:'#d08b2c', txt:'3-ingredient ramen upgrade that changed my life 🍜', media:'🍜 Ramen hack', bg:'linear-gradient(135deg,#d08b2c,#f0b86b)', tags:{food:2,student:1}, risk:0},
+    {id:'ai', cat:'tech', n:'Prof. Rivera', h:'@prof_rivera', av:'#1f5c63', txt:'New study: predictive policing tools keep sending officers back to the same neighborhoods. Thread 🧵', media:'📊 "Predicting" crime', bg:'linear-gradient(135deg,#1f5c63,#2e8a85)', tags:{tech:1,policing:2,political:1,privacy:1}, risk:5},
+    {id:'vigil', cat:'activism', n:'Eastgate Community', h:'@eastgate_community', av:'#6b4e9b', txt:'Candlelight vigil tonight at 8 for Andre. Come stand with his family. 🕯️', media:'🕯️ Vigil tonight, 8 p.m.', bg:'linear-gradient(135deg,#6b4e9b,#a68bd1)', tags:{activism:2,local:2,night_owl:1,political:1}, risk:8},
+    {id:'gym', cat:'lifestyle', n:'Campus Rec', h:'@campusrec', av:'#c2452d', txt:'New climbing wall opens Monday. First 50 students get a free T-shirt! 🧗', media:'🧗 Climbing wall', bg:'linear-gradient(135deg,#c2452d,#ec8a74)', tags:{student:1,fitness:2}, risk:0},
+    {id:'vpn', cat:'tech', n:'Privacy Tips', h:'@privacytips', av:'#2b3a55', txt:'How to stop apps from tracking your location (and why it matters). Save this. 🔒', media:'🔒 Turn off tracking', bg:'linear-gradient(135deg,#2b3a55,#5a6f96)', tags:{privacy:3,tech:1}, risk:4},
+    {id:'ad', cat:'safety', n:'Sponsored · SafeHome', h:'@safehome', av:'#888', txt:'Protect your family. Smart doorbell cameras, 40% off this week only.', media:'🛎️ Sponsored', bg:'linear-gradient(135deg,#7d7d7d,#b5b5b5)', tags:{neighborhood_watch:1,shopping:1}, risk:0},
+  ];
+  const ROUNDS = 10;
+  const LABELS = {
+    student:'College student', night_owl:'Night owl', music:'Live music fan', downtown:'Goes downtown',
+    activism:'Politically active', political:'Holds strong political views', humor:'Meme engager',
+    neighborhood_watch:'Safety-concerned homeowner type', local:'Follows local incidents',
+    policing:'Interested in police activity', tech:'Tech follower', privacy:'Privacy-conscious',
+    mutual_aid:'Supports bail funds', food:'Food content fan', fitness:'Fitness interest', shopping:'Responds to ads'
+  };
+  const RISKY = new Set(['activism','political','policing','mutual_aid','privacy']);
+  const ACT_W = {like:1, share:2, comment:1.5, skip:0};
+  const COMMENT_EXTRA = {support:{amp:1.5, extra:{}}, joke:{amp:0.6, extra:{humor:1}}, question:{amp:0.8, extra:{}}};
+  const VERB = {like:'liked', share:'shared', comment:'replied to', skip:'scrolled past'};
+
+  // ---------- state ----------
+  let S;
+  const $ = id => document.getElementById(id);
+  function reset(){
+    S = {round:0, interest:{}, risk:0, evidence:{}, used:new Set(), current:null, shownAt:0, loc:null, inferredLoc:false, flags:[], log:[]};
+  }
+
+  // ---------- data layer ----------
+  function log(msg, dim){ S.log.push({msg,dim}); const d=document.createElement('div'); if(dim) d.className='dim'; d.textContent='› '+msg; $('dLog').prepend(d); }
+  function renderData(){
+    const top = Object.entries(S.interest).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const max = top.length ? top[0][1] : 1;
+    $('dInterests').innerHTML = '<div class="lbl">inferred interests</div>' + (top.length ? top.map(([k,v]) =>
+      `<div>${k}</div><div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div>`).join('') : '<div class="dim" style="color:var(--data-dim)">collecting…</div>');
+    const r = Math.min(100, Math.round(S.risk));
+    const bar = $('dRiskBar'); bar.querySelector('i').style.width = r+'%'; bar.classList.toggle('hi', r>=50);
+    $('dRisk').textContent = r+' / 100';
+  }
+  function addSignal(tags, weight, reason, post){
+    for(const [t,w] of Object.entries(tags)){
+      const v = w*weight; if(!v) continue;
+      S.interest[t] = (S.interest[t]||0) + v;
+      (S.evidence[t] ||= []).push(reason);
+    }
+    if(post && post.risk){ S.risk += post.risk*weight; }
+  }
+
+  // ---------- feed ----------
+  function pickNext(){
+    const pool = POSTS.filter(p=>!S.used.has(p.id));
+    // score posts by match with current interests (the feedback loop), plus a little randomness
+    let best=null, bestScore=-1;
+    for(const p of pool){
+      let s = Math.random()*1.5;
+      for(const t of Object.keys(p.tags)) s += (S.interest[t]||0)*0.6;
+      if(s>bestScore){best=p;bestScore=s;}
+    }
+    return best;
+  }
+  function showPost(){
+    const p = pickNext(); S.current=p; S.used.add(p.id); S.shownAt=performance.now();
+    $('prog').textContent = `${S.round+1} of ${ROUNDS}`;
+    $('post').innerHTML = `
+      <div class="who"><div class="av" style="background:${p.av}" aria-hidden="true">${p.n[0]}</div>
+        <div><div class="n">${p.n}</div><div class="h">${p.h}</div></div></div>
+      <p class="txt">${p.txt}</p>
+      <div class="media" style="background:${p.bg}" role="img" aria-label="${p.media.replace(/"/g,'')}">${p.media}</div>
+      <div class="meta">${(Math.floor(Math.random()*900)+40)} likes · ${(Math.floor(Math.random()*90)+3)} replies</div>`;
+    $('comments').classList.remove('on');
+    if(S.round>0) log(`ranker: served "${p.id}" (matched your profile)`, true);
+  }
+  function banner(msg, alert){ const b=$('banner'); b.textContent=msg; b.className='banner on'+(alert?' alert':''); }
+
+  function act(a, c){
+    const p = S.current; if(!p) return;
+    const dwell = (performance.now()-S.shownAt)/1000;
+    let w = ACT_W[a];
+    if(a==='comment'){ w *= COMMENT_EXTRA[c].amp; addSignal(COMMENT_EXTRA[c].extra, 1, `of your reply on ${p.n}'s post`); }
+    if(a==='skip' && dwell>4){ w = 0.5; log(`dwell: ${dwell.toFixed(1)}s on "${p.id}" (counted as interest)`); }
+    const reason = a==='skip' ? `you paused ${dwell.toFixed(0)} seconds on ${p.n}'s post before scrolling` : `you ${VERB[a]} ${p.n}'s post`;
+    if(w>0){ addSignal(p.tags, w, reason, p); log(`${a}${c?':'+c:''} → ${Object.keys(p.tags).join(', ')}  (+${(p.risk*w).toFixed(0)} risk)`); }
+    else log(`skip "${p.id}" (${dwell.toFixed(1)}s, no signal)`, true);
+    // night activity is always logged
+    if(S.round===3){ addSignal({night_owl:1},1,'Loop logged the late-night times you were active'); log('timestamp pattern: late-night use → night_owl'); }
+    S.round++;
+    checkEvents();
+    renderData();
+    if(S.round>=ROUNDS){ setTimeout(finish, 250); return; }
+    showPost();
+  }
+
+  function checkEvents(){
+    const r=S.risk;
+    if(r>=25 && !S.flags.includes('reach')){ S.flags.push('reach'); banner('Some of your recent activity may limit who sees your posts.'); log('policy: reach_limited = true'); }
+    if(r>=50 && !S.flags.includes('review')){ S.flags.push('review'); banner('Your account has been selected for a routine review.', true); log('policy: account flagged for review'); }
+    if(r>=65 && !S.flags.includes('partner')){ S.flags.push('partner'); log('share: profile sent to public_safety_partner'); }
+  }
+
+  // ---------- ending ----------
+  function finish(){
+    const r = Math.min(100, Math.round(S.risk));
+    const tier = r>=50 ? 'High' : r>=25 ? 'Elevated' : 'Low';
+    const top = Object.entries(S.interest).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const items = top.map(([t]) => {
+      const ev = [...new Set(S.evidence[t]||[])].slice(0,2).join('; ');
+      return `<li><strong>${LABELS[t]||t}</strong>${RISKY.has(t)?' <span class="chip" style="font-size:11px">raises risk</span>':''}<div class="why">Because ${ev}.</div></li>`;
+    }).join('') || '<li>You scrolled past everything quickly. Loop still logged your device, time and approximate location, and labeled you a "low-engagement user," a profile it sells too.</li>';
+    const shared = ['Advertisers','Data brokers'];
+    if(S.flags.includes('partner') || r>=50) shared.push('Public safety partner');
+    const locLine = S.loc==='yes' ? 'Exact location (you allowed it)' :
+      'Approximate location, estimated from your network and nearby Wi-Fi even though you chose "Don\'t Allow"';
+    $('file').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div><h2>Profile: jordan_r</h2><div style="color:var(--muted);font-size:14px">${S.round} posts · ${locLine}</div></div>
+        <span class="stamp ${tier==='High'?'hi':''}">Risk: ${tier} (${r})</span>
+      </div>
+      <ul class="labels">${items}</ul>
+      <div style="margin-top:18px;font-weight:600">Shared with</div>
+      <div class="shared">${shared.map(s=>`<span class="chip">${s}</span>`).join('')}</div>`;
+    go('s-end');
+    $('end-title').focus?.();
+  }
+
+  // ---------- flow ----------
+  function go(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); window.scrollTo(0,0); }
+  function start(){
+    reset(); $('dLog').innerHTML=''; $('banner').className='banner';
+    $('gameGrid').classList.toggle('nodata', !$('showData').checked);
+    go('s-game'); renderData();
+    $('locModal').classList.add('on'); $('locYes').focus();
+  }
+  function setLoc(ans){
+    S.loc = ans; $('locModal').classList.remove('on');
+    if(ans==='yes'){ $('dLoc').textContent='location: exact (GPS)'; log('location: permission granted → exact GPS'); }
+    else { $('dLoc').textContent='location: approx. (inferred)'; log('location: denied → estimated from IP + Wi-Fi'); }
+    addSignal({local:1},1,'Loop logged your location');
+    log('session start: device, time and network recorded', true);
+    renderData(); showPost();
+    document.querySelector('.act').focus();
+  }
+
+  $('start').onclick = start;
+  $('again').onclick = () => { $('showData').checked = true; go('s-intro'); $('start').focus(); };
+  $('locYes').onclick = () => setLoc('yes');
+  $('locNo').onclick = () => setLoc('no');
+  document.querySelectorAll('.act').forEach(b => b.onclick = () => {
+    if(b.dataset.a==='comment'){ $('comments').classList.add('on'); $('comments').querySelector('button').focus(); }
+    else act(b.dataset.a);
+  });
+  document.querySelectorAll('#comments button').forEach(b => b.onclick = () => act('comment', b.dataset.c));
+  $('end-title').setAttribute('tabindex','-1');
+  reset();
+})();
+</script>
+</body>
+</html>
