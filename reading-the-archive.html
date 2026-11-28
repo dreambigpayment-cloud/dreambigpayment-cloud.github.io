@@ -62,18 +62,18 @@
   <div class="hero">
     <div class="eyebrow">Teaching kit · Distant reading</div>
     <h1>Reading the Archive</h1>
-    <p class="lede">Students use free, no-code tools to "read" whole books at once, then ask a critical question: whose stories are in the digital archive, and whose are missing?</p>
+    <p class="lede">Students save public-domain books from Project Gutenberg as .txt files, analyze the text with an AI-assisted tool, and then use Voyant to turn their findings into word clouds and other research visuals. Along the way they ask a critical question: whose stories are in the digital archive, and whose are missing?</p>
     <div class="meta">
       <span class="chip">COM 323 Communication &amp; Technology</span>
       <span class="chip">MASEM methods</span>
-      <span class="chip t">No programming</span>
+      <span class="chip t">No programming experience needed</span>
       <span class="chip t">One 75–90 min lab + one week</span>
     </div>
   </div>
 
   <nav class="toc" aria-label="On this page"><strong>On this page</strong>
     <ol>
-      <li><a href="#tools">The tools, in plain terms</a></li>
+      <li><a href="#tools">The workflow and tools</a></li>
       <li><a href="#sample">Live sample: Douglass &amp; Du Bois</a></li>
       <li><a href="#steps">Student steps</a></li>
       <li><a href="#share">Three ways to share Voyant results</a></li>
@@ -83,13 +83,20 @@
   </nav>
 
   <section id="tools">
-    <h2>The tools, in plain terms</h2>
-    <div class="tools">
-      <div class="card"><h3>Project Gutenberg</h3><p>A free online library of tens of thousands of public-domain books. It is also an archive with gaps, which is part of the lesson.</p></div>
-      <div class="card"><h3>Voyant Tools</h3><p>A free website that turns a book into word clouds, trend lines and keyword searches. Paste or upload text, click Reveal. No account, no code.</p></div>
-      <div class="card"><h3>GitHub Pages <span style="font-weight:400;color:var(--muted)">(optional)</span></h3><p>Free web publishing. Students paste a Voyant embed into a page to share their findings, the same way this page was built.</p></div>
+    <h2>The workflow and tools</h2>
+    <div class="units" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px">
+      <div class="card"><div style="font-size:13px;font-weight:600;color:var(--teal)">1 · Collect</div><h3>Save .txt files</h3><p>Download plain-text books from Project Gutenberg and build a small corpus.</p></div>
+      <div class="card"><div style="font-size:13px;font-weight:600;color:var(--teal)">2 · Analyze</div><h3>AI-assisted analysis</h3><p>Ask an AI tool to count, compare and find patterns in the data, then check the results.</p></div>
+      <div class="card"><div style="font-size:13px;font-weight:600;color:var(--teal)">3 · Visualize</div><h3>Voyant visuals</h3><p>Upload the same files to Voyant to build word clouds, trend lines and other visuals.</p></div>
+      <div class="card"><div style="font-size:13px;font-weight:600;color:var(--teal)">4 · Report</div><h3>Findings with evidence</h3><p>Pair each finding with the visual that shows it best, and quote the text to explain it.</p></div>
     </div>
-    <p style="margin-top:18px"><strong>Key idea for students:</strong> <em>distant reading</em> means using a computer to look for patterns across a whole text or many texts, then going back to <em>close reading</em> to explain what the patterns mean. The computer counts; people interpret.</p>
+    <div class="tools" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card"><h3>Project Gutenberg</h3><p>A free online library of tens of thousands of public-domain books, downloadable as plain text (.txt). It is also an archive with gaps, which is part of the lesson.</p></div>
+      <div class="card"><h3>AI-assisted analysis</h3><p>Google Colab with Gemini, or ChatGPT with file upload. Students describe what they want in plain language; the AI runs the counts and explains its steps. Students verify every result against the text.</p></div>
+      <div class="card"><h3>Voyant Tools</h3><p>A free website that turns texts into visuals: Cirrus word clouds, Trends lines, Bubblelines, Links networks, TermsBerry, Summary and Contexts. No account, no code.</p></div>
+      <div class="card"><h3>GitHub Pages <span style="font-weight:400;color:var(--muted)">(optional)</span></h3><p>Free web publishing. Students embed their Voyant visuals in a page to share findings, the same way this page was built.</p></div>
+    </div>
+    <p style="margin-top:18px"><strong>Key idea for students:</strong> <em>distant reading</em> means using computers to find patterns across a whole text or many texts, then going back to <em>close reading</em> to explain what the patterns mean. The AI and Voyant count and draw; people interpret.</p>
   </section>
 
   <section id="sample">
@@ -116,14 +123,22 @@
   <section id="steps">
     <h2>Student steps</h2>
     <ol class="steps">
-      <li><strong>Search the archive and keep notes.</strong> On <a href="https://www.gutenberg.org" target="_blank" rel="noopener">gutenberg.org</a>, search for a topic, community or author you care about. Write down your search terms and how many relevant results you get. What is easy to find? What is missing?</li>
-      <li><strong>Download the plain text.</strong> Open a book's page and choose <em>Plain Text UTF-8</em>. Save the .txt file. Pick 2–4 books to compare.</li>
-      <li><strong>Load it into Voyant.</strong> Go to <a href="https://voyant-tools.org" target="_blank" rel="noopener">voyant-tools.org</a>, click <em>Upload</em> and select your .txt files (hold Ctrl or Cmd to pick several), or paste text into the box and click <em>Reveal</em>.</li>
-      <li><strong>Read the dashboard.</strong> Cirrus (word cloud) for the big picture, Trends to compare books, Summary for length and distinctive words, Contexts to see every use of a word in its sentence.</li>
-      <li><strong>Clean it up.</strong> Hover over a panel's title bar, click the options switch, then <em>Edit List</em> under stopwords. Add junk words like <em>gutenberg, project, tm, ebook</em> and apply.</li>
-      <li><strong>Make three observations and one critique.</strong> Three patterns you found (with evidence from Contexts), and one thing the tool or the archive leaves out.</li>
-      <li><strong>Share it.</strong> Use one of the three methods below to put your strongest visualization into your write-up.</li>
+      <li><strong>Search the archive and keep notes.</strong> On <a href="https://www.gutenberg.org" target="_blank" rel="noopener">gutenberg.org</a>, search for a topic, community or author you care about. Write down your search terms and what you find. What is easy to find? What is missing?</li>
+      <li><strong>Save the .txt files.</strong> Open each book's page, choose <em>Plain Text UTF-8</em> and save the file. Pick 2–4 books to compare and give the files clear names, such as <em>douglass-1845.txt</em>.</li>
+      <li><strong>Clean the files.</strong> Open each file and delete Project Gutenberg's license text at the top and bottom, so only the book is left.</li>
+      <li><strong>Analyze with AI assistance.</strong> Upload the .txt files to Google Colab with Gemini, or to ChatGPT. Ask in plain language for word counts, the most distinctive words in each book, and how key terms compare. Ask the AI to explain how it got each answer. Then check at least two results yourself in the text. Save your prompts in an AI log.</li>
+      <li><strong>Visualize in Voyant.</strong> Go to <a href="https://voyant-tools.org" target="_blank" rel="noopener">voyant-tools.org</a>, click <em>Upload</em> and select the same files. Explore Cirrus (word cloud), Trends (compare books), Bubblelines (where words appear), Links (words that appear together) and Contexts (every use of a word in its sentence). Use the tool switcher in any panel's title bar to try others.</li>
+      <li><strong>Remove junk words.</strong> Hover over a panel's title bar, click the options switch, then <em>Edit List</em> under stopwords. Add leftover words like <em>gutenberg, project, ebook</em> and apply.</li>
+      <li><strong>Match each finding to a visual.</strong> Write three findings. For each, pick the Voyant visual that shows it most clearly and quote a sentence from Contexts as evidence. Do the AI results and Voyant agree? If not, find out why.</li>
+      <li><strong>Critique and share.</strong> Add one critique of what the archive, the AI or Voyant leaves out. Then share your strongest visuals using one of the methods below.</li>
     </ol>
+    <div class="tip t"><strong>Sample prompts for the AI step:</strong>
+      <ul style="margin:6px 0 0;padding-left:20px">
+        <li>"Count the 25 most frequent words in each file, leaving out common words like <em>the</em> and <em>and</em>. Show the results as a table."</li>
+        <li>"Which words appear much more often in one book than the other, relative to each book's length?"</li>
+        <li>"Explain each step you took in plain language, so I can check your work."</li>
+      </ul>
+    </div>
     <div class="tip"><strong>Heads-up:</strong> Voyant cannot always load books directly from a Project Gutenberg web address. If you paste a Gutenberg link and get "Failed attempt to create a Corpus," download the .txt file and use <em>Upload</em> instead.</div>
   </section>
 
@@ -146,14 +161,15 @@
   <section id="assignment">
     <h2>Assignment &amp; rubric</h2>
     <h3>Prompt</h3>
-    <p>Build a small corpus of 2–4 public-domain texts from Project Gutenberg about a community, topic or era you choose. Use Voyant to find patterns, then write a 600–800 word reflection (or a web page) that shares one embedded or exported visualization, makes three evidence-based observations, and critiques what the archive or the tool leaves out. Connect your critique to at least one course reading.</p>
+    <p>Build a small corpus of 2–4 public-domain texts from Project Gutenberg about a community, topic or era you choose. Save the texts as .txt files, analyze them with an AI-assisted tool, and visualize them in Voyant. Then write a 600–800 word report (or a web page) that presents three findings, each paired with a Voyant visual and a quotation from the texts, and critiques what the archive, the AI or Voyant leaves out. Include your AI log. Connect your critique to at least one course reading.</p>
     <h3>Rubric (20 points)</h3>
     <table>
       <tr><th>Criteria</th><th>Strong</th><th>Developing</th></tr>
-      <tr><td>Corpus building (4)</td><td>Clear rationale for the texts; search process documented, including dead ends</td><td>Texts chosen without explaining why</td></tr>
-      <tr><td>Use of Voyant (4)</td><td>Uses at least three tools; cleans stopwords; visualization is labeled and shared correctly</td><td>One tool; junk words left in; unlabeled image</td></tr>
-      <tr><td>Observations (6)</td><td>Three patterns, each supported with sentences found through Contexts</td><td>Patterns stated without evidence from the texts</td></tr>
-      <tr><td>Critique (6)</td><td>Thoughtful analysis of archive gaps or tool limits, connected to course readings</td><td>Critique is generic or missing</td></tr>
+      <tr><td>Corpus building (3)</td><td>Clear rationale for the texts; search process documented; files cleaned</td><td>Texts chosen without explaining why; license text left in</td></tr>
+      <tr><td>AI-assisted analysis (4)</td><td>Clear prompts saved in an AI log; at least two results checked against the text</td><td>AI output copied without checking or documenting</td></tr>
+      <tr><td>Voyant visuals (4)</td><td>Uses at least three Voyant tools; junk words removed; each visual labeled and matched to a finding</td><td>One tool; junk words left in; visuals unlabeled or unrelated to findings</td></tr>
+      <tr><td>Findings (5)</td><td>Three findings, each supported by a visual and a quotation found through Contexts</td><td>Findings stated without evidence from the texts</td></tr>
+      <tr><td>Critique (4)</td><td>Thoughtful analysis of gaps in the archive or limits of the AI and Voyant, tied to course readings</td><td>Critique is generic or missing</td></tr>
     </table>
   </section>
 
@@ -162,15 +178,17 @@
     <h3>Learning goals</h3>
     <ul>
       <li>Explain distant reading and how it differs from, and depends on, close reading.</li>
-      <li>Use a no-code text analysis tool to find, clean and visualize patterns.</li>
+      <li>Collect and clean a text corpus, analyze it with AI assistance, and check the AI's results against the texts.</li>
+      <li>Choose Voyant visuals that communicate research findings clearly and accurately.</li>
       <li>Analyze digital archives as built systems that include some voices and leave out others.</li>
-      <li>Communicate data findings to a public audience with clear, ethical visuals.</li>
+      <li>Communicate data findings to professional and public audiences with clear, ethical visuals.</li>
     </ul>
 
     <h3>Before class (about 20 minutes)</h3>
     <ul>
       <li>Open <a href="https://voyant-tools.org" target="_blank" rel="noopener">voyant-tools.org</a> and run a test. Voyant is a free academic service; if the site is slow, have students work in pairs.</li>
-      <li>Download two or three Gutenberg .txt files in advance as a backup set students can upload.</li>
+      <li>Download and clean two or three Gutenberg .txt files in advance as a backup set students can upload.</li>
+      <li>Check that students can reach the AI tool: Google Colab needs a Google account, and ChatGPT file upload may need a sign-in. Share your course AI policy.</li>
       <li>Assign a short reading on algorithms, search and representation, such as a chapter from Safiya Umoja Noble's <em>Algorithms of Oppression</em> (2018).</li>
     </ul>
 
@@ -178,10 +196,10 @@
     <table>
       <tr><th>Time</th><th>Activity</th></tr>
       <tr><td>10 min</td><td>Warm-up: students search Gutenberg for a topic tied to their own identity or community and report what they find (and don't).</td></tr>
-      <tr><td>15 min</td><td>Instructor demo with the live sample on this page: Cirrus, Trends, Contexts, and the "gutenberg" junk-word moment.</td></tr>
-      <tr><td>30 min</td><td>Pairs build their own corpus, clean stopwords and draft three observations.</td></tr>
-      <tr><td>15 min</td><td>Share-out: each pair shows one visualization through its Export link.</td></tr>
-      <tr><td>10 min</td><td>Discussion: who built this archive, who volunteers the labor, and what does that shape?</td></tr>
+      <tr><td>10 min</td><td>Save and clean .txt files.</td></tr>
+      <tr><td>20 min</td><td>AI-assisted analysis in pairs, using the sample prompts. Each pair checks two results by hand.</td></tr>
+      <tr><td>20 min</td><td>Instructor demo with the live sample, then pairs build Voyant visuals and remove junk words.</td></tr>
+      <tr><td>15 min</td><td>Share-out and discussion: which visual best shows each finding, and who built this archive?</td></tr>
     </table>
 
     <h3>Discussion questions</h3>
@@ -190,6 +208,7 @@
       <li>"Public domain" means older texts. Whose writing from those years was published and preserved, and whose was not?</li>
       <li>The word cloud made some words huge. What did it make invisible?</li>
       <li>When is counting words a useful way to understand communication, and when is it misleading?</li>
+      <li>Where did the AI's analysis and Voyant agree or disagree? What did checking the AI teach you?</li>
     </ol>
 
     <h3>Troubleshooting</h3>
