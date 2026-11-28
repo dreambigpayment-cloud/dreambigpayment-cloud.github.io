@@ -57,6 +57,10 @@
   .card .kind{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:600;margin-bottom:8px}
   .card p{margin:6px 0 0;color:var(--muted);font-size:15px}
   .card.placeholder{border-style:dashed;background:transparent}
+  .video-card{grid-column:span 2}
+  .video-wrap{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin:10px 0 6px}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:760px){.video-card{grid-column:auto}}
   .soon{font-size:12px;font-weight:600;color:var(--muted);margin-top:auto;padding-top:14px}
 
   .pubs{list-style:none;padding:0;margin:0}
@@ -197,19 +201,16 @@
   <div class="wrap">
     <h2>Digital &amp; Creative Projects</h2>
     <div class="grid">
-      <article class="card">
-        <div class="kind">Interactive game · Teaching tool</div>
-        <h3>Watched: A Feed Simulator</h3>
-        <p>Players scroll a fictional social app while a hidden data layer turns every like, share and pause into an inferred profile and a "risk score." Built from my research on AI surveillance and algorithmic policing, with discussion questions for communication and technology courses.</p>
-        <div class="btns" style="margin-top:16px">
-          <a class="btn primary" href="watched.html">Play the game</a>
+      <article class="card video-card">
+        <div class="kind">Video · Descript · AI-assisted production</div>
+        <h3>Rewriting Communication: AI's Role in Human Connection</h3>
+        <div class="video-wrap">
+          <iframe src="https://share.descript.com/embed/P5i2I6mZzx7" title="Rewriting Communication: AI's Role in Human Connection (video)" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
         </div>
-      </article>
-      <article class="card placeholder">
-        <div class="kind">Video · Descript</div>
-        <h3>Research explainer video</h3>
-        <p>A short video produced in Descript.</p>
-        <span class="soon">Coming soon</span>
+        <p>A one-minute video essay asking what happens to empathy, tone and trust when communication becomes human-to-machine. I produced it in Descript with an AI avatar, AI-generated watercolor illustrations and a script developed with ChatGPT, and the video discloses its AI production. It serves as both an argument and a teaching model for transparent, ethical AI media making.</p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn ghost" href="https://share.descript.com/view/P5i2I6mZzx7" target="_blank" rel="noopener">Watch on Descript ↗</a>
+        </div>
       </article>
       <article class="card placeholder">
         <div class="kind">Interactive media</div>
@@ -247,6 +248,23 @@
         <p>Co-instructed undergraduate and graduate experiential learning courses serving 300+ students.</p>
       </div>
     </div>
+    <h3 class="sub">Teaching kits</h3>
+    <p style="margin:0 0 14px;color:var(--muted)">Ready-to-teach modules for students who are not programmers. Each includes a working sample, student steps, an assignment with rubric, and an instructor guide.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="kind">Distant reading · Voyant Tools</div>
+        <h3>Reading the Archive</h3>
+        <p>Students analyze public-domain books from Project Gutenberg in Voyant, then ask whose stories the digital archive includes and leaves out. Live sample: Douglass and Du Bois.</p>
+        <div class="btns" style="margin-top:16px"><a class="btn primary" href="reading-the-archive.html">Open the kit</a></div>
+      </article>
+      <article class="card placeholder">
+        <div class="kind">VR/XR · A-Frame</div>
+        <h3>The Smart City</h3>
+        <p>A browser-based 3D scene students build by editing simple tags, exploring what sensors and cameras collect in public space.</p>
+        <span class="soon">In development</span>
+      </article>
+    </div>
+
     <h3 class="sub">Certifications</h3>
     <div class="tags">
       <span class="tag">Quality Matters (APPQMR)</span>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Kit: Reading the Archive | Alia M. Hall</title>
+<meta name="description" content="A teaching kit for distant reading with Project Gutenberg and Voyant Tools, designed for communication students who are not programmers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1c1b22;--muted:#5d5a66;--line:#e4e0d8;--paper:#fbf9f5;--card:#fff;--accent:#7a2e3a;--accent-soft:#f3e6e8;--teal:#1f5c63;--teal-soft:#e3eff0;--gold-soft:#fff6e0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  a{color:var(--accent)} a:hover{color:var(--teal)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  header.top{border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  header.top .t{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none;color:var(--ink)}
+  header.top a.back{font-size:14px;text-decoration:none;color:var(--muted)}
+  .hero{padding:56px 0 32px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal)}
+  h1{font-family:Fraunces,serif;font-size:clamp(36px,5.5vw,52px);line-height:1.08;margin:10px 0 14px}
+  .lede{font-size:19px;color:var(--muted);margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chip{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+  .chip.t{background:var(--teal-soft);color:var(--teal)}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin:8px 0 8px;font-size:15px}
+  nav.toc ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:32px}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 16px}
+  h3{font-size:18px;margin:26px 0 8px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .embed{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+  .embed .cap{padding:10px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .embed iframe{display:block;width:100%;height:420px;border:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 52px}
+  ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+  ol.steps strong{display:block}
+  .tip{background:var(--gold-soft);border:1px solid #f1dfb0;border-radius:12px;padding:12px 16px;font-size:15px;margin:12px 0}
+  .tip.t{background:var(--teal-soft);border-color:#c7dfe1}
+  pre{background:#14151a;color:#d6f5d6;border-radius:12px;padding:16px;overflow:auto;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;margin:10px 0}
+  .copy{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  th{background:var(--teal-soft);border-top:0}
+  .instructor{background:var(--teal-soft);border-radius:18px;padding:8px 28px 24px;margin:40px 0}
+  .instructor h2{margin-top:24px}
+  footer{padding:32px 0 64px;font-size:14px;color:var(--muted)}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="t" href="index.html">Alia M. Hall</a><a class="back" href="index.html#teaching">← Teaching</a></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Teaching kit · Distant reading</div>
+    <h1>Reading the Archive</h1>
+    <p class="lede">Students use free, no-code tools to "read" whole books at once, then ask a critical question: whose stories are in the digital archive, and whose are missing?</p>
+    <div class="meta">
+      <span class="chip">COM 323 Communication &amp; Technology</span>
+      <span class="chip">MASEM methods</span>
+      <span class="chip t">No programming</span>
+      <span class="chip t">One 75–90 min lab + one week</span>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="On this page"><strong>On this page</strong>
+    <ol>
+      <li><a href="#tools">The tools, in plain terms</a></li>
+      <li><a href="#sample">Live sample: Douglass &amp; Du Bois</a></li>
+      <li><a href="#steps">Student steps</a></li>
+      <li><a href="#share">Three ways to share Voyant results</a></li>
+      <li><a href="#assignment">Assignment &amp; rubric</a></li>
+      <li><a href="#instructor">Instructor guide</a></li>
+    </ol>
+  </nav>
+
+  <section id="tools">
+    <h2>The tools, in plain terms</h2>
+    <div class="tools">
+      <div class="card"><h3>Project Gutenberg</h3><p>A free online library of tens of thousands of public-domain books. It is also an archive with gaps, which is part of the lesson.</p></div>
+      <div class="card"><h3>Voyant Tools</h3><p>A free website that turns a book into word clouds, trend lines and keyword searches. Paste or upload text, click Reveal. No account, no code.</p></div>
+      <div class="card"><h3>GitHub Pages <span style="font-weight:400;color:var(--muted)">(optional)</span></h3><p>Free web publishing. Students paste a Voyant embed into a page to share their findings, the same way this page was built.</p></div>
+    </div>
+    <p style="margin-top:18px"><strong>Key idea for students:</strong> <em>distant reading</em> means using a computer to look for patterns across a whole text or many texts, then going back to <em>close reading</em> to explain what the patterns mean. The computer counts; people interpret.</p>
+  </section>
+
+  <section id="sample">
+    <h2>Live sample: Douglass &amp; Du Bois</h2>
+    <p>Two public-domain classics loaded into Voyant together: Frederick Douglass, <em>Narrative of the Life of Frederick Douglass</em> (1845), and W.&nbsp;E.&nbsp;B. Du Bois, <em>The Souls of Black Folk</em> (1903). Together they total 117,599 words. These panels are live: hover over words, click terms, and explore.</p>
+
+    <div class="embed">
+      <div class="cap"><span><strong>Cirrus</strong> · the most frequent words across both books</span><a href="https://voyant-tools.org/?corpus=cbf5e30e21d7c06bcb5fbb6aa4c58085" target="_blank" rel="noopener">Open the full Voyant dashboard ↗</a></div>
+      <iframe src="https://voyant-tools.org/tool/Cirrus/?corpus=cbf5e30e21d7c06bcb5fbb6aa4c58085" title="Voyant Cirrus word cloud of Douglass and Du Bois" loading="lazy"></iframe>
+    </div>
+    <div class="embed">
+      <div class="cap"><span><strong>Trends</strong> · how often key words appear in each book (23 = Douglass, 408 = Du Bois)</span></div>
+      <iframe src="https://voyant-tools.org/tool/Trends/?corpus=cbf5e30e21d7c06bcb5fbb6aa4c58085" title="Voyant Trends chart comparing Douglass and Du Bois" loading="lazy"></iframe>
+    </div>
+
+    <h3>What students might notice</h3>
+    <ul>
+      <li><strong>The archive leaves fingerprints.</strong> "Gutenberg," "project" and "tm" show up among the top words. They come from the license text Project Gutenberg adds to every book, not from Douglass or Du Bois. Cleaning data is part of interpreting it.</li>
+      <li><strong>Different vocabularies for different moments.</strong> Relative to length, Du Bois uses "black" and "negro" many times more often than Douglass does, while "man" is a little more frequent in Douglass. Students can test other words in Trends, such as "master," "freedom" or "school." A good discussion question: what changed between 1845 and 1903, and what does each author's word choice do?</li>
+      <li><strong>Counting is not understanding.</strong> Clicking a word in Contexts shows every sentence it appears in. A pattern only becomes an argument when students read those sentences closely.</li>
+    </ul>
+  </section>
+
+  <section id="steps">
+    <h2>Student steps</h2>
+    <ol class="steps">
+      <li><strong>Search the archive and keep notes.</strong> On <a href="https://www.gutenberg.org" target="_blank" rel="noopener">gutenberg.org</a>, search for a topic, community or author you care about. Write down your search terms and how many relevant results you get. What is easy to find? What is missing?</li>
+      <li><strong>Download the plain text.</strong> Open a book's page and choose <em>Plain Text UTF-8</em>. Save the .txt file. Pick 2–4 books to compare.</li>
+      <li><strong>Load it into Voyant.</strong> Go to <a href="https://voyant-tools.org" target="_blank" rel="noopener">voyant-tools.org</a>, click <em>Upload</em> and select your .txt files (hold Ctrl or Cmd to pick several), or paste text into the box and click <em>Reveal</em>.</li>
+      <li><strong>Read the dashboard.</strong> Cirrus (word cloud) for the big picture, Trends to compare books, Summary for length and distinctive words, Contexts to see every use of a word in its sentence.</li>
+      <li><strong>Clean it up.</strong> Hover over a panel's title bar, click the options switch, then <em>Edit List</em> under stopwords. Add junk words like <em>gutenberg, project, tm, ebook</em> and apply.</li>
+      <li><strong>Make three observations and one critique.</strong> Three patterns you found (with evidence from Contexts), and one thing the tool or the archive leaves out.</li>
+      <li><strong>Share it.</strong> Use one of the three methods below to put your strongest visualization into your write-up.</li>
+    </ol>
+    <div class="tip"><strong>Heads-up:</strong> Voyant cannot always load books directly from a Project Gutenberg web address. If you paste a Gutenberg link and get "Failed attempt to create a Corpus," download the .txt file and use <em>Upload</em> instead.</div>
+  </section>
+
+  <section id="share">
+    <h2>Three ways to share Voyant results</h2>
+    <p>Hover over any Voyant panel's title bar and click the <strong>Export</strong> button (a box with an arrow). It offers the options below.</p>
+    <div class="grid2">
+      <div class="card"><h3>1. A link</h3><p>Copies a web address that reopens your exact corpus. Best for submitting to Canvas or sharing in discussion boards.</p></div>
+      <div class="card"><h3>2. An image</h3><p>Exports a PNG of the visualization. Best for slides, papers and posters. Always add a caption that names the texts.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>3. A live embed</h3>
+      <p>Copies a snippet of HTML that puts the working tool on any web page, like the panels above. This is the exact code used on this page:</p>
+      <pre id="code">&lt;iframe src="https://voyant-tools.org/tool/Cirrus/?corpus=cbf5e30e21d7c06bcb5fbb6aa4c58085"
+        width="100%" height="420" title="Voyant word cloud"&gt;&lt;/iframe&gt;</pre>
+      <button class="copy" id="copyBtn">Copy code</button>
+      <p style="margin-top:12px">Students can swap <code>Cirrus</code> for another tool name (<code>Trends</code>, <code>Contexts</code>, <code>Summary</code>) and replace the corpus ID with their own.</p>
+    </div>
+  </section>
+
+  <section id="assignment">
+    <h2>Assignment &amp; rubric</h2>
+    <h3>Prompt</h3>
+    <p>Build a small corpus of 2–4 public-domain texts from Project Gutenberg about a community, topic or era you choose. Use Voyant to find patterns, then write a 600–800 word reflection (or a web page) that shares one embedded or exported visualization, makes three evidence-based observations, and critiques what the archive or the tool leaves out. Connect your critique to at least one course reading.</p>
+    <h3>Rubric (20 points)</h3>
+    <table>
+      <tr><th>Criteria</th><th>Strong</th><th>Developing</th></tr>
+      <tr><td>Corpus building (4)</td><td>Clear rationale for the texts; search process documented, including dead ends</td><td>Texts chosen without explaining why</td></tr>
+      <tr><td>Use of Voyant (4)</td><td>Uses at least three tools; cleans stopwords; visualization is labeled and shared correctly</td><td>One tool; junk words left in; unlabeled image</td></tr>
+      <tr><td>Observations (6)</td><td>Three patterns, each supported with sentences found through Contexts</td><td>Patterns stated without evidence from the texts</td></tr>
+      <tr><td>Critique (6)</td><td>Thoughtful analysis of archive gaps or tool limits, connected to course readings</td><td>Critique is generic or missing</td></tr>
+    </table>
+  </section>
+
+  <div class="instructor" id="instructor">
+    <h2>Instructor guide</h2>
+    <h3>Learning goals</h3>
+    <ul>
+      <li>Explain distant reading and how it differs from, and depends on, close reading.</li>
+      <li>Use a no-code text analysis tool to find, clean and visualize patterns.</li>
+      <li>Analyze digital archives as built systems that include some voices and leave out others.</li>
+      <li>Communicate data findings to a public audience with clear, ethical visuals.</li>
+    </ul>
+
+    <h3>Before class (about 20 minutes)</h3>
+    <ul>
+      <li>Open <a href="https://voyant-tools.org" target="_blank" rel="noopener">voyant-tools.org</a> and run a test. Voyant is a free academic service; if the site is slow, have students work in pairs.</li>
+      <li>Download two or three Gutenberg .txt files in advance as a backup set students can upload.</li>
+      <li>Assign a short reading on algorithms, search and representation, such as a chapter from Safiya Umoja Noble's <em>Algorithms of Oppression</em> (2018).</li>
+    </ul>
+
+    <h3>Suggested 75–90 minute lab</h3>
+    <table>
+      <tr><th>Time</th><th>Activity</th></tr>
+      <tr><td>10 min</td><td>Warm-up: students search Gutenberg for a topic tied to their own identity or community and report what they find (and don't).</td></tr>
+      <tr><td>15 min</td><td>Instructor demo with the live sample on this page: Cirrus, Trends, Contexts, and the "gutenberg" junk-word moment.</td></tr>
+      <tr><td>30 min</td><td>Pairs build their own corpus, clean stopwords and draft three observations.</td></tr>
+      <tr><td>15 min</td><td>Share-out: each pair shows one visualization through its Export link.</td></tr>
+      <tr><td>10 min</td><td>Discussion: who built this archive, who volunteers the labor, and what does that shape?</td></tr>
+    </table>
+
+    <h3>Discussion questions</h3>
+    <ol>
+      <li>What did your search reveal about who is easy to find in this archive? Who was hard to find?</li>
+      <li>"Public domain" means older texts. Whose writing from those years was published and preserved, and whose was not?</li>
+      <li>The word cloud made some words huge. What did it make invisible?</li>
+      <li>When is counting words a useful way to understand communication, and when is it misleading?</li>
+    </ol>
+
+    <h3>Troubleshooting</h3>
+    <table>
+      <tr><th>Problem</th><th>Fix</th></tr>
+      <tr><td>"Failed attempt to create a Corpus"</td><td>Voyant could not fetch the link. Download the .txt from Gutenberg and use Upload.</td></tr>
+      <tr><td>Top words are "gutenberg," "project," "tm"</td><td>Add them to the stopword list (panel options → Edit List), or delete the license text at the top and bottom of the file before uploading.</td></tr>
+      <tr><td>A shared link no longer opens</td><td>Voyant has been migrating servers, and some older corpora may be unavailable. Students should also export a PNG as a backup.</td></tr>
+      <tr><td>Word cloud is unreadable on a phone</td><td>Use the Terms table view or the Summary panel instead.</td></tr>
+    </table>
+
+    <h3>Extensions</h3>
+    <ul>
+      <li><strong>MASEM / social media:</strong> replace books with public social media comments on a topic (collected ethically, with usernames removed) and compare the language with news coverage.</li>
+      <li><strong>Accessibility:</strong> every visualization in a student project needs a text description that states the main finding.</li>
+    </ul>
+  </div>
+</main>
+
+<footer><div class="wrap">Created by Alia M. Hall. Voyant Tools by Stéfan Sinclair and Geoffrey Rockwell. Sample texts are in the public domain, from Project Gutenberg via the GITenberg mirror.</div></footer>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', async e => {
+    const txt = document.getElementById('code').innerText;
+    try { await navigator.clipboard.writeText(txt); e.target.textContent = 'Copied!'; }
+    catch { e.target.textContent = 'Select the code and copy it'; }
+    setTimeout(() => e.target.textContent = 'Copy code', 2000);
+  });
+</script>
+</body>
+</html>
