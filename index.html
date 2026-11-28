@@ -57,6 +57,10 @@
   .card .kind{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:600;margin-bottom:8px}
   .card p{margin:6px 0 0;color:var(--muted);font-size:15px}
   .card.placeholder{border-style:dashed;background:transparent}
+  .approach{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+  .approach p{margin:0 0 14px}
+  .toolset{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .toolset .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
   .video-card{grid-column:span 2}
   .video-wrap{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin:10px 0 6px}
   .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -218,12 +222,6 @@
         <p>A two-room pixel game: help Grandma Pearl catch five butterflies hidden in a sunflower field and a meadow. Built in Bitsy with branching dialog, collectible items and an ending, and used as the model for my Bitsy teaching kit.</p>
         <div class="btns" style="margin-top:16px"><a class="btn primary" href="sunflower-field.html">Play the game</a></div>
       </article>
-      <article class="card placeholder">
-        <div class="kind">Interactive media</div>
-        <h3>Interactive / XR project</h3>
-        <p>Interactive design, UX, or extended-reality work.</p>
-        <span class="soon">Coming soon</span>
-      </article>
     </div>
   </div>
 </section>
@@ -249,6 +247,19 @@
         <p>Co-instructed undergraduate and graduate experiential learning courses serving 300+ students.</p>
       </div>
     </div>
+    <h3 class="sub">Teaching technical communication through making</h3>
+    <div class="approach">
+      <p>I teach technical and digital communication as something students do, not just study. Most of my students are not programmers, so I choose free, accessible tools that let them build real things in a single class period: a text analysis, a playable game, a short video, a published web page. Each project pairs hands-on production with critical questions about who designs these technologies, whose voices they include, and what they leave out.</p>
+      <p>Students practice the core skills of technical communication along the way: writing clear instructions and short interactive text for a specific audience, documenting their process, testing with real users, revising, and publishing for the public. I also teach generative AI as a writing and coding partner, with an emphasis on transparency, verification, and ethical use.</p>
+      <div class="toolset">
+        <div><span class="lbl">Text &amp; data analysis</span><div class="tags"><span class="tag">Voyant Tools</span><span class="tag">Project Gutenberg</span><span class="tag">Google Colab</span><span class="tag">Matplotlib</span><span class="tag">Apify</span></div></div>
+        <div><span class="lbl">Interactive media &amp; games</span><div class="tags"><span class="tag">Bitsy</span><span class="tag">Visual Studio Code</span><span class="tag">GitHub &amp; GitHub Pages</span><span class="tag">GitHub Desktop</span></div></div>
+        <div><span class="lbl">Video &amp; visual design</span><div class="tags"><span class="tag">Descript</span><span class="tag">Canva</span><span class="tag">Google Vids</span></div></div>
+        <div><span class="lbl">AI-assisted writing &amp; coding</span><div class="tags"><span class="tag">ChatGPT</span><span class="tag">Gemini in Google Colab</span><span class="tag">Human-in-the-loop workflows</span></div></div>
+        <div><span class="lbl">Course delivery</span><div class="tags"><span class="tag">Canvas</span><span class="tag">D2L Brightspace</span><span class="tag">Zoom</span><span class="tag">Microsoft Teams</span></div></div>
+      </div>
+    </div>
+
     <h3 class="sub">Teaching kits</h3>
     <p style="margin:0 0 14px;color:var(--muted)">Ready-to-teach modules for students who are not programmers. Each includes a working sample, student steps, an assignment with rubric, and an instructor guide.</p>
     <div class="grid">
@@ -264,12 +275,6 @@
         <p>Students play, take apart and remix <em>Sunflower Field</em>, then build a 2–3 room game about a place that matters to them. Includes editor steps, a rubric and a two-session plan.</p>
         <div class="btns" style="margin-top:16px"><a class="btn primary" href="make-a-bitsy-game.html">Open the kit</a></div>
       </article>
-      <article class="card placeholder">
-        <div class="kind">VR/XR · A-Frame</div>
-        <h3>The Smart City</h3>
-        <p>A browser-based 3D scene students build by editing simple tags, exploring what sensors and cameras collect in public space.</p>
-        <span class="soon">In development</span>
-      </article>
     </div>
 
     <h3 class="sub">Certifications</h3>
@@ -279,7 +284,6 @@
       <span class="tag">Regular &amp; Substantive Interaction</span>
       <span class="tag">Learning Objectives &amp; Alignment</span>
       <span class="tag">Digital Media Training</span>
-      <span class="tag">Canvas · D2L Brightspace</span>
     </div>
   </div>
 </section>
