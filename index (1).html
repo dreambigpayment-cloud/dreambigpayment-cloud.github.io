@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alia M. Hall | Communication, Media &amp; Emerging Technology</title>
+<meta name="description" content="Portfolio of Alia M. Hall: communication scholar, educator, and doctoral candidate in Texts and Technology researching AI, surveillance, race, and digital media.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1b22; --muted:#5d5a66; --line:#e4e0d8; --paper:#fbf9f5; --card:#ffffff;
+    --accent:#7a2e3a; --accent-soft:#f3e6e8; --teal:#1f5c63;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  a{color:var(--accent)}
+  a:hover{color:var(--teal)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,249,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .brand{font-family:Fraunces,serif;font-weight:600;font-size:20px;text-decoration:none;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav ul a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500}
+  nav ul a:hover{color:var(--accent)}
+
+  header.hero{padding:80px 0 56px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:center}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--teal);margin:0 0 14px}
+  h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(40px,6vw,62px);line-height:1.05;margin:0 0 18px}
+  .lede{font-size:20px;color:var(--muted);max-width:640px;margin:0 0 28px}
+  .monogram{width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-family:Fraunces,serif;font-size:72px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.ghost{color:var(--accent)}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:34px;margin:0 0 28px}
+  h3{font-size:18px;margin:0 0 6px}
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px}
+  .about-grid p{margin:0 0 18px}
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;align-self:start}
+  .facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-top:14px}
+  .facts dt:first-child{margin-top:0}
+  .facts dd{margin:2px 0 0;font-size:15px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .tag{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+  .card .kind{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:600;margin-bottom:8px}
+  .card p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .card.placeholder{border-style:dashed;background:transparent}
+  .soon{font-size:12px;font-weight:600;color:var(--muted);margin-top:auto;padding-top:14px}
+
+  .pubs{list-style:none;padding:0;margin:0}
+  .pubs li{padding:18px 0;border-top:1px solid var(--line)}
+  .pubs li:first-child{border-top:0}
+  .pubs .yr{display:inline-block;min-width:62px;font-weight:600;color:var(--accent)}
+  .pubs .venue{color:var(--muted);font-size:15px}
+  .card.feature{border-left:4px solid var(--accent);margin-bottom:8px}
+  .card.feature h3{font-family:Fraunces,serif;font-size:22px;line-height:1.3}
+  .card.feature p{color:var(--ink)}
+  .card.feature p.venue{color:var(--muted)}
+  h3.sub{margin:36px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+
+  .teach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .teach-grid .card h3{font-size:16px}
+
+  footer{padding:56px 0 72px}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .small{font-size:13px;color:var(--muted);margin-top:40px}
+
+  @media (max-width:760px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .monogram{width:120px;height:120px;font-size:44px;order:-1}
+    nav ul{display:none}
+    header.hero{padding:48px 0 40px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Alia M. Hall</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Communication · Media · Emerging Technology</p>
+      <h1>Alia M. Hall</h1>
+      <p class="lede">Communication scholar and educator studying how artificial intelligence, surveillance, and digital platforms shape power, representation, and trust.</p>
+      <div class="btns">
+        <a class="btn primary" href="Alia_Hall_CV.pdf" target="_blank" rel="noopener">View CV</a>
+        <a class="btn ghost" href="#research">Research &amp; Publications</a>
+      </div>
+    </div>
+    <div class="monogram" aria-hidden="true">AH</div>
+  </div>
+</header>
+
+<main>
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>About</h2>
+      <p>I am a communication scholar, educator, and doctoral candidate in the Texts and Technology Ph.D. program (Scientific and Technical Communication) at the University of Central Florida, where I am a McKnight Doctoral Fellow. I teach Communication and Media Studies at the University of Tampa, and I previously served as a Visiting Assistant Professor of Communication at Daytona State College.</p>
+      <p>My research sits where communication, emerging technology, and social equity meet. My dissertation, <em>They Are Watching Us: A Critical Discourse Analysis of AI Surveillance, Targeted Policing, and TikTok Social Media Commentary</em>, examines how everyday users make sense of algorithmic surveillance on social platforms. My other work looks at race and trust among AI users, text-to-image AI and the representation of racialized faces, and AI-assisted distant reading in the digital humanities. I have presented this work at IEEE ProComm in Denmark, IEEE SSCI in Norway, and the Association of Teachers of Technical Writing.</p>
+      <p>Before academia, I spent more than a decade in the telecommunications and technology industry at AT&amp;T, Verizon Wireless, BellSouth, MCI, and NCR Corporation. In those roles I managed multimillion-dollar technology implementations and translated complex technical systems for everyday users. That experience still shapes how I teach: I connect media theory to the platforms, tools, and industries students will actually work in.</p>
+      <p>In the classroom I teach face-to-face, hybrid, and online courses in media and society, public speaking, interpersonal communication, and communication research. I design courses around critical inquiry, accessibility, and hands-on projects, and I am Quality Matters certified.</p>
+    </div>
+    <aside class="facts">
+      <dl>
+        <dt>Current</dt>
+        <dd>Instructor, Communication &amp; Media Studies, University of Tampa</dd>
+        <dt>Doctoral study</dt>
+        <dd>Ph.D. candidate, Texts and Technology, University of Central Florida<br>Anticipated defense: Spring/Summer 2027</dd>
+        <dt>Degrees</dt>
+        <dd>M.A. Business Communication, UCF<br>B.A. Communication Studies, Rollins College</dd>
+        <dt>Fellowship</dt>
+        <dd>McKnight Doctoral Fellow (2023–present)</dd>
+        <dt>Research areas</dt>
+        <dd>
+          <div class="tags">
+            <span class="tag">AI &amp; surveillance</span>
+            <span class="tag">Critical discourse analysis</span>
+            <span class="tag">Race &amp; technology</span>
+            <span class="tag">Digital humanities</span>
+            <span class="tag">Social media</span>
+            <span class="tag">Technical communication</span>
+          </div>
+        </dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <h2>Research &amp; Publications</h2>
+    <p style="margin-top:-12px;color:var(--muted)">Full list on <a href="GOOGLE_SCHOLAR_URL" target="_blank" rel="noopener">Google Scholar</a>.</p>
+
+    <article class="card feature">
+      <div class="kind">Featured writing sample · Peer-reviewed proceedings</div>
+      <h3>Race, Technology, and Trust: Examining the Cheating Discourse Among Black and Asian AI Users</h3>
+      <p class="venue">Hall, A., &amp; Kong, Y. (2025). <em>2025 IEEE International Professional Communication Conference (ProComm)</em>, pp. 234–238.</p>
+      <p>This study looks at how Black and Asian students who use AI tools are cast as presumptively dishonest in academic settings. It uses critical technocultural discourse analysis (CTDA) and autoethnography to trace how racial assumptions shape conversations about AI and cheating, and what that costs in trust and integrity.</p>
+      <div class="btns" style="margin-top:16px">
+        <a class="btn primary" href="https://doi.org/10.1109/ProComm64814.2025.00052" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+      </div>
+    </article>
+
+    <h3 class="sub">Peer-reviewed proceedings &amp; preprints</h3>
+    <ul class="pubs">
+      <li><span class="yr">2025</span> <strong>Race, technology, and trust: Examining the cheating discourse among Black and Asian AI users.</strong> With Y. Kong.<br><span class="venue">In <em>2025 IEEE International Professional Communication Conference (ProComm)</em> (pp. 234–238). IEEE. Sønderborg, Denmark. <a href="https://doi.org/10.1109/ProComm64814.2025.00052" target="_blank" rel="noopener">DOI</a></span></li>
+      <li><span class="yr">2025</span> <strong>Decoding the black box: Discerning AI rhetorics about and through poetic prompting.</strong> With P. D. Edgar (first author).<br><span class="venue">arXiv preprint arXiv:2512.05243. Presented as an extended abstract poster at IEEE SSCI 2025, Trondheim, Norway. <a href="https://doi.org/10.48550/arXiv.2512.05243" target="_blank" rel="noopener">arXiv</a></span></li>
+    </ul>
+
+    <h3 class="sub">Book chapter</h3>
+    <ul class="pubs">
+      <li><span class="yr">Forth.</span> <strong>Unlocking hidden patterns: How AI and distant reading surpass traditional brain analysis.</strong><br><span class="venue">In <em>Boundary Brokers: Transforming Digital Humanities with AI in and Beyond the Classroom</em> (Ch. 12). Bloomsbury Publishing.</span></li>
+    </ul>
+
+    <h3 class="sub">Peer-reviewed conference presentations</h3>
+    <ul class="pubs">
+      <li><span class="yr">2026</span> <strong>Perspectives on algorithmic third spaces: From differential, double, and mestiza consciousness.</strong> With G. Aguilar &amp; A. Ghimire.<br><span class="venue">Association of Teachers of Technical Writing (ATTW).</span></li>
+      <li><span class="yr">2024</span> <strong>Generative representation of racialized faces: Imagining people with text-to-image AI.</strong><br><span class="venue">Florida Digital Humanities Consortium 10-Year Anniversary Conference.</span></li>
+    </ul>
+
+    <h3 class="sub">Dissertation</h3>
+    <ul class="pubs">
+      <li><span class="yr">2027</span> <strong>They Are Watching Us: A Critical Discourse Analysis of AI Surveillance, Targeted Policing, and TikTok Social Media Commentary.</strong><br><span class="venue">University of Central Florida. Chair: Dr. Anastasia Salter. Prospectus defended Spring 2026; manuscript in preparation.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Digital &amp; Creative Projects</h2>
+    <div class="grid">
+      <article class="card placeholder">
+        <div class="kind">Video game</div>
+        <h3>Game project</h3>
+        <p>Title, description, and playable link or trailer to come.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+      <article class="card placeholder">
+        <div class="kind">Video · Descript</div>
+        <h3>Research explainer video</h3>
+        <p>A short video produced in Descript.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+      <article class="card placeholder">
+        <div class="kind">Interactive media</div>
+        <h3>Interactive / XR project</h3>
+        <p>Interactive design, UX, or extended-reality work.</p>
+        <span class="soon">Coming soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="wrap">
+    <h2>Teaching</h2>
+    <div class="teach-grid">
+      <div class="card">
+        <div class="kind">University of Tampa</div>
+        <h3>COM 224: Media and Society</h3>
+        <p>Media theory, digital culture, AI and algorithmic influence, media literacy. Students complete a semester-long YouTube research project.</p>
+      </div>
+      <div class="card">
+        <div class="kind">Daytona State College</div>
+        <h3>Public Speaking</h3>
+        <p>Rhetorical principles, persuasion, audience analysis, and research-based presentations.</p>
+      </div>
+      <div class="card">
+        <div class="kind">Daytona State College</div>
+        <h3>Interpersonal Communication</h3>
+        <p>Communication theory applied to everyday and professional relationships.</p>
+      </div>
+      <div class="card">
+        <div class="kind">University of Central Florida</div>
+        <h3>Internship Courses</h3>
+        <p>Co-instructed undergraduate and graduate experiential learning courses serving 300+ students.</p>
+      </div>
+    </div>
+    <h3 class="sub">Certifications</h3>
+    <div class="tags">
+      <span class="tag">Quality Matters (APPQMR)</span>
+      <span class="tag">Universal Design for Learning &amp; Accessibility</span>
+      <span class="tag">Regular &amp; Substantive Interaction</span>
+      <span class="tag">Learning Objectives &amp; Alignment</span>
+      <span class="tag">Digital Media Training</span>
+      <span class="tag">Canvas · D2L Brightspace</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div><strong>University of Tampa</strong><br><a href="mailto:amhall@ut.edu">amhall@ut.edu</a></div>
+      <div><strong>University of Central Florida</strong><br><a href="mailto:alia.hall@ucf.edu">alia.hall@ucf.edu</a></div>
+      <div><strong>Profiles</strong><br><a href="GOOGLE_SCHOLAR_URL" target="_blank" rel="noopener">Google Scholar</a> · <a href="Alia_Hall_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
+    </div>
+    <p class="small">© 2026 Alia M. Hall</p>
+  </div>
+</footer>
+
+</body>
+</html>
