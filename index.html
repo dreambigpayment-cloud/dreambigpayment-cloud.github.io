@@ -88,7 +88,11 @@
   @media (max-width:760px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .monogram{width:120px;height:120px;font-size:44px;order:-1}
-    nav ul{display:none}
+    nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}
+    nav ul{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    nav ul::-webkit-scrollbar{display:none}
+    nav ul a{display:inline-block;padding:6px 0;font-size:14px;white-space:nowrap}
+    html{scroll-padding-top:100px}
     header.hero{padding:48px 0 40px}
   }
 </style>
