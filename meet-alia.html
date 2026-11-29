@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Alia | Faith. Purpose. Impact. | Alia M. Hall</title>
+<meta name="description" content="Alia M. Hall: scholar, educator, researcher, writer and change maker. Faith. Purpose. Impact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414; --muted:#5a5a5a; --line:#e2dfdd; --paper:#f6f4f3; --card:#ffffff;
+    --red:#c8161f; --red-dark:#9e1118; --red-soft:#fbe9ea;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px}
+  a{color:var(--red)} a:hover{color:var(--red-dark)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header.top{background:var(--ink);color:#fff}
+  header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+  header.top .t{font-family:"Bodoni Moda",serif;font-weight:700;font-size:21px;text-decoration:none;color:#fff;letter-spacing:.01em}
+  header.top nav{display:flex;gap:22px}
+  header.top nav a{font-size:14px;font-weight:500;text-decoration:none;color:#d9d9d9}
+  header.top nav a:hover{color:#fff}
+
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;padding:56px 0 64px}
+  .poster{position:sticky;top:24px;margin:0}
+  .poster img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 24px 60px -24px rgba(0,0,0,.35)}
+  .poster::before{content:"";position:absolute;left:-14px;top:40px;bottom:120px;width:6px;background:var(--red)}
+
+  .roles{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;
+         font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(56px,9vw,104px);line-height:.92;margin:0;letter-spacing:.02em;text-transform:uppercase}
+  .motto{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:500;color:var(--red);font-size:clamp(26px,3.4vw,36px);margin:14px 0 6px}
+  .rule{width:120px;height:3px;background:var(--red);margin:0 0 26px}
+  .lede{font-size:19px;color:#333;margin:0 0 16px}
+  p{margin:0 0 16px}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:36px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pillar{padding:26px 20px;text-align:center}
+  .pillar + .pillar{border-left:1px solid #cfcbc8}
+  .icon{width:56px;height:56px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--red)}
+  .icon svg{width:26px;height:26px}
+  .pillar h2{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+  .pillar .words{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+  .pillar .proof{font-size:14.5px;line-height:1.55;margin:0;color:#2d2d2d}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+  .btn.ghost{color:var(--ink);background:transparent}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  footer{background:var(--ink);color:#bdbdbd;font-size:14px}
+  footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  footer a{color:#fff}
+  .sig{font-family:"Bodoni Moda",serif;font-style:italic;color:#fff;font-size:20px}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px;padding:28px 0 48px}
+    .poster{position:static;max-width:460px;margin:0 auto}
+    .poster::before{display:none}
+    header.top nav a.hide-sm{display:none}
+  }
+  @media (max-width:560px){
+    .pillars{grid-template-columns:1fr}
+    .pillar + .pillar{border-left:0;border-top:1px solid #cfcbc8}
+    .actions .btn{flex:1 1 100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="t" href="index.html">Alia M. Hall</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="index.html#research">Research</a>
+      <a class="hide-sm" href="index.html#teaching">Teaching</a>
+      <a href="index.html">&larr; Portfolio</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <figure class="poster">
+      <picture>
+        <source media="(max-width:860px)" srcset="alia-hero-720.jpg">
+        <img src="alia-hero.jpg" width="1024" height="1536"
+             alt="Poster of Alia M. Hall in a black suit and patterned head wrap, smiling, beside a large black-and-white close-up of her face. Red bars, palm trees and a city skyline frame the image, with the words Scholar, Educator, Researcher, Writer, Change Maker and the motto Faith. Purpose. Impact.">
+      </picture>
+    </figure>
+
+    <div class="copy">
+      <ul class="roles" aria-label="Roles">
+        <li>Scholar</li><li>Educator</li><li>Researcher</li><li>Writer</li><li>Change Maker</li>
+      </ul>
+      <h1>Alia</h1>
+      <p class="motto">Faith. Purpose. Impact.</p>
+      <div class="rule" aria-hidden="true"></div>
+
+      <p class="lede">I am a communication scholar and educator studying how artificial intelligence, surveillance, and digital platforms shape power, representation, and trust.</p>
+      <p>I am a doctoral candidate and McKnight Doctoral Fellow in the Texts and Technology Ph.D. program at the University of Central Florida, and I teach Communication and Media Studies at the University of Tampa. Before academia, I spent more than a decade in telecommunications and technology. That work still shapes how I teach, research and lead.</p>
+
+      <div class="pillars">
+        <section class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.4V16c0 1.66 2.76 3 6.18 3s6.18-1.34 6.18-3v-3.6L12 15.77 5.82 12.4z"/></svg>
+          </div>
+          <h2>Leadership</h2>
+          <p class="words">People. Ideas. Communities.</p>
+          <p class="proof">Managed multimillion-dollar technology implementations at AT&amp;T, Verizon Wireless, BellSouth, MCI and NCR.</p>
+        </section>
+        <section class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+          </div>
+          <h2>Innovation</h2>
+          <p class="words">Research. Technology. Real-World Solutions.</p>
+          <p class="proof">Research on AI, race and trust, presented at IEEE ProComm in Denmark and IEEE SSCI in Norway.</p>
+        </section>
+        <section class="pillar">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="4" height="7" rx="1"/><rect x="10" y="9" width="4" height="11" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>
+          </div>
+          <h2>Growth</h2>
+          <p class="words">Students. Scholarship. Lasting Change.</p>
+          <p class="proof">Hands-on, accessible courses taught face-to-face, hybrid and online. Quality Matters certified.</p>
+        </section>
+      </div>
+
+      <div class="actions">
+        <a class="btn primary" href="Alia_Hall_CV.pdf" target="_blank" rel="noopener">View CV</a>
+        <a class="btn ghost" href="index.html#research">Research &amp; Publications</a>
+        <a class="btn ghost" href="index.html#projects">Projects</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sig">Alia</span>
+    <span><a href="mailto:amhall@ut.edu">amhall@ut.edu</a> · <a href="mailto:alia.hall@ucf.edu">alia.hall@ucf.edu</a> · <a href="index.html">Portfolio</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
